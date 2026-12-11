@@ -1,0 +1,96 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Detectius de paraules · Valencià 1r ESO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b27;color:#f5f7fb;font:clamp(17px,2.4vw,25px)/1.5 system-ui,sans-serif}main,footer{max-width:62rem;margin:auto;padding:clamp(16px,4vw,38px)}small,.hint,footer{color:#c3d6e5}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.04}h2{font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.15}.eyebrow{color:#8ce5cd;letter-spacing:.07em;font-weight:700;font-size:.75em}section,.card{background:#1b2b3c;border:1px solid #546a7b;border-radius:20px;padding:clamp(17px,4vw,32px);margin-top:16px}.grid,.buttons{display:flex;flex-wrap:wrap;gap:.6em;margin-top:.85em}button,input{font:inherit;border:1px solid #8295a7;border-radius:10px;padding:.45em .7em}button{background:#2b4258;color:#fff;cursor:pointer}button.primary,button[aria-pressed=true]{background:#8ce5cd;color:#0b2831;font-weight:750}button:disabled{opacity:.68;cursor:default}input{width:100%;margin:.3em 0;background:#0f1b28;color:#fff}label{display:block}:focus-visible{outline:3px solid #ffd583;outline-offset:3px}.word{font-size:clamp(1.6rem,6vw,3.8rem);font-weight:800;line-height:1.14;overflow-wrap:anywhere}.solution{border-left:5px solid #8ce5cd;padding-left:.8em;margin-top:1em}.wrong{color:#ffd583}progress{width:100%;accent-color:#8ce5cd}.summary li{margin:.5em 0}.tan{border-color:#f6cb74}.tan .eyebrow{color:#f6cb74}footer{font-size:.77em}a{color:#8ce5cd}
+</style><main id="app"></main><footer>Àlex Lluch · Valencià de 1r d’ESO · Flama, UD2, p. 40–41</footer>
+<script>
+const ask=(word,prompt,answer,why,accepted=null)=>({word,prompt,answer,why,accepted});
+const af=(w,p,lex,why)=>ask(w,'Quin afix derivatiu et demana el llibre?',p,'Lexema o base: '+lex+'. '+why,[p]);
+const groups={
+42:{title:'Detecta l’afix',page:40,info:'Localitza els mots destacats en el teu llibre. Primer indica si has trobat un prefix o un sufix i assenyala el lexema.',rounds:[
+ask('mirall → mirallet','Quan creem un mot nou afegint un afix, quin procés fem?','Derivació','El lexema mirall- conserva el significat bàsic; el sufix -et forma un mot nou. En mirallets, la -s només indica plural.',['derivació']),
+ask('tocar → toquejar','El llibre ho posa com a exemple de prefix, de sufix o d’infix?','Infix','El llibre analitza -ej- com un infix entre toqu- i la terminació -ar. La u de qu no és un afix.',['infix']),
+ask('mirallet','Ara aïlla el lexema: quina part manté el significat de mirall?', 'mirall-', '-et és el sufix que indica que és menut.',['mirall']),
+ask('invisible','Treu el prefix in-. Quina és la paraula base?', 'visible', 'El prefix canvia el significat, però conserva la base visible.',['visible']),
+ask('taronja → taronger','Quin sufix s’ha afegit a la base taronj-?', '-er', 'Taronj- remet a la fruita; -er forma el nom de l’arbre.',['er']),
+af('ballarins','-í','ball-','El solucionari destaca el sufix derivatiu -í. La -s marca plural; la n apareix en la forma plural.'),
+af('desaparegut','des-','aparegut (base verbal: aparéixer)','És al principi. La terminació del participi no és el prefix.'),
+af('impossible','im-','possible','És una forma del prefix de negació davant de p.'),
+af('invisible','in-','visible','El prefix nega que es puga vore.'),
+af('aplaudiments','-ment','aplaud- (base: aplaudir)','-ment forma un nom; -s indica plural.'),
+af('bogeria','-eria','bog- (base: boig)','El sufix forma un nom a partir de l’adjectiu.'),
+af('calmar','-ar','calm- (base: calma)','Ací el llibre el destaca perquè es forma el verb calmar a partir del nom calma.'),
+af('recarregats','re-','carreg- (base: carregar)','Les marques finals de participi i plural no són el prefix.'),
+af('reaccionar','re-','accionar','El solucionari del llibre marca re- al davant.')
+]},
+43:{title:'Reconstruïx les famílies',page:40,info:'Per a cada parell, busca la paraula primitiva i explica què tenen en comú.',rounds:[
+['carassa · encarar','cara','car-'],['ballarina · ballable','ball','ball-'],['caminet · caminant','camí','camin- en els derivats'],['ullerós · reüll','ull','ull-']
+].map(([w,b,l])=>ask(w,'Quina és la paraula primitiva?',b,'Pista de la família: '+l+'. El lexema es reconeix pel significat compartit, encara que la forma puga variar.',[b]))},
+44:{title:'El laboratori dels prefixos',page:41,info:'Classifica el mot, separa el prefix de la base i crea derivats nous. La resposta escrita comprova la base; el significat i els exemples es comenten amb la solució.',rounds:[]},
+45:{title:'Què vol dir auto-?',page:41,info:'Explica el significat amb paraules teues abans de mostrar el model.',rounds:[
+['automòbil','Un vehicle que es mou per si mateix gràcies a un motor.'],
+['autoretrat','Un retrat que una persona fa d’ella mateixa.'],
+['autoconsum','Consum de recursos propis, com l’energia que u mateix produïx.'],
+['autoconfiança','Confiança en les capacitats pròpies.']
+].map(([w,a])=>ask(w,'Definix el mot fent visible el significat del prefix.',a,'Auto- vol dir «propi» o «per un mateix». No cal que la teua definició repetisca exactament el model.'))},
+46:{title:'Tan o tant?',page:41,info:'Bloc independent. Primer mira el buit corresponent del llibre; després practica la mateixa tria amb una frase nova.',rounds:[
+['Hem vist ___ coses noves.', 'tantes','Acompanya el nom coses: femení plural.'],
+['Hi he anat ___ vegades que ja conec el camí.', 'tantes','Acompanya el nom vegades: femení plural.'],
+['Es concentra ___ a casa com a la biblioteca.', 'tant','Modifica el verb es concentra.'],
+['No faces ___ preguntes de colp.', 'tantes','Acompanya el nom preguntes: femení plural.'],
+['Ha sigut una actuació ___ espectacular!', 'tan','Modifica l’adjectiu espectacular.'],
+['___ ulls mirant-me de sobte!', 'Tants','Acompanya el nom ulls: masculí plural.'],
+['Com has fet una cartolina ___ gran?', 'tan','Modifica l’adjectiu gran.'],
+['Són uns dibuixos ___ bonics!', 'tan','Modifica l’adjectiu bonics.'],
+['Per què vas ___ de pressa?', 'tan','Modifica la locució adverbial de pressa.'],
+['No queda ___ de temps.', 'tant','Acompanya el nom temps: masculí singular.'],
+['Hem fet ___ faena que ja podem parar.', 'tanta','Acompanya el nom faena: femení singular.']
+].map(([w,a,e],i)=>ask(w,i<8?'Tria la forma. Correspon al buit '+(i+1)+' del llibre.':'Repte extra: tria la forma correcta.',a,e,[a]))}
+};
+const prefixes=[
+['anti-','oposició',['antiaeri:aeri','antinatural:natural'],'antibacterià, antiboira'],
+['des-','contrari o reversió',['desavantatge:avantatge','desencaixar:encaixar'],'desfer, desordenar'],
+['im-, in-, il-','negació',['immòbil:mòbil','inacabat:acabat','il·legible:legible'],'impacient, incòmode'],
+['post-','posterioritat',['postvenda:venda','postgrau:grau'],'postguerra, postoperatori'],
+['pre-','anterioritat',['prehistòria:història'],'preinscripció, precuinat'],
+['re-','repetició o tornar a fer',['recaure:caure','renàixer:nàixer'],'refer, reutilitzar'],
+['semi-','meitat o parcialment',['semicercle:cercle'],'semifinal, semitransparent'],
+['sub-','per davall, en posició o valor',['subsol:sol','subestimar:estimar'],'submarí, subratllar'],
+['super-','per damunt o en excés',['superposició:posició','supermercat:mercat'],'superpoblació, superproducció']
+];
+for(const [p,s,examples,models] of prefixes){
+ for(const x of examples){const [w,b]=x.split(':');groups[44].rounds.push(ask(w,'Escriu la paraula primitiva. Abans de comprovar-la, identifica el prefix i digues què aporta.',b,'Prefix: '+(/[,]/.test(p)?w.slice(0,2)+'-':p)+' · '+s+'.',[b]));}
+ groups[44].rounds.push(ask(p,'Escriu dos derivats diferents dels del llibre. Què significa el prefix en cadascun?',models,'Models possibles. Busca la paraula de base de cada exemple i comprova si el significat encaixa: '+s+'.'));
+}
+const app=document.querySelector('#app');
+let state;
+const mode=()=>document.querySelector('#mode')?.value||'classe';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.trim().normalize('NFC').toLocaleLowerCase('ca').replace(/[‐‑–—]/g,'-').replace(/^-|-$/g,'');
+const card=(n,g)=>'<button data-group="'+n+'"><b>Act. '+n+'</b> · '+g.title+' <small>(p. '+g.page+')</small></button>';
+function home(m='classe'){
+app.innerHTML='<p class="eyebrow">VALENCIÀ · 1r ESO · UD2</p><h1>Detectius de paraules</h1><p>Proposa una resposta, raona-la i gira la targeta per comprovar-la.</p><label>Mode <select id="mode"><option value="classe">Projecta a classe</option><option value="individual">Pràctica individual</option></select></label><section><p class="eyebrow">BLOC 1</p><h2>La derivació</h2><p>El lexema aporta el significat bàsic. Un afix derivatiu forma un mot nou: prefix davant, sufix darrere i, en la classificació del llibre, infix a l’interior.</p><div class="grid">'+[42,43,44,45].map(n=>card(n,groups[n])).join('')+'</div></section><section class="tan"><p class="eyebrow">BLOC INDEPENDENT</p><h2>Tan o tant?</h2><p><b>Tan</b> modifica un adjectiu o un adverbi. <b>Tant</b> modifica un verb; davant d’un nom pot variar: <i>tant, tanta, tants, tantes</i>.</p>'+card(46,groups[46])+'</section>';
+document.querySelector('#mode').value=m;app.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>start(Number(b.dataset.group),mode()));
+}
+function start(n,m,subset){state={n,m,rounds:subset||groups[n].rounds,i:0,correct:0,checked:0,retry:[]};round();}
+function round(){
+const {n,m,rounds,i}=state,g=groups[n],r=rounds[i];
+app.innerHTML='<button id="back">← Activitats</button><section><p class="eyebrow">PÀGINA '+g.page+' · ACTIVITAT '+n+' · REPTE '+(i+1)+' DE '+rounds.length+'</p><progress value="'+i+'" max="'+rounds.length+'" aria-label="Progrés"></progress><h2>'+g.title+'</h2><p class="hint">'+g.info+'</p><p class="word">'+r.word+'</p><form><label for="try">'+r.prompt+'</label><input id="try" autocomplete="off" spellcheck="false"><div class="buttons"><button class="primary">'+(r.accepted?'Comprova la resposta':'Compara amb el model')+'</button>'+(m==='classe'?'<button id="show" type="button">Mostra la solució</button>':'')+'</div></form><div id="feedback" aria-live="polite"></div></section>';
+document.querySelector('#back').onclick=()=>home(m);
+const form=app.querySelector('form'), input=app.querySelector('#try'), fb=app.querySelector('#feedback');
+function reveal(val){
+const yes=val&&r.accepted?r.accepted.map(norm).includes(norm(val)):null;
+if(yes!==null){state.checked++;if(yes)state.correct++;else state.retry.push(r);}
+[...form.elements].forEach(el=>el.disabled=true);
+fb.innerHTML='<div class="solution"><p class="'+(yes===false?'wrong':'')+'">'+(yes===true?'Has encertat!':yes===false?'Revisa la diferència amb la teua resposta.':'Solució per a comparar.')+'</p><p class="word">'+esc(r.answer)+'</p><p>'+esc(r.why)+'</p></div><button id="next" class="primary">'+(i+1===rounds.length?'Resultat':'Repte següent')+'</button>';
+const next=app.querySelector('#next');next.onclick=()=>{state.i++;state.i===rounds.length?finish():round()};next.focus();
+}
+form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()){fb.textContent='Proposa una resposta abans de comprovar-la.';input.focus();return;}reveal(input.value);};
+app.querySelector('#show')?.addEventListener('click',()=>reveal(null));
+}
+function finish(){
+const s=state;
+app.innerHTML='<section class="summary"><p class="eyebrow">ACTIVITAT '+s.n+'</p><h2>Missió completada</h2><p>Has revisat '+s.rounds.length+' reptes.'+(s.checked?' En les respostes comprovades: '+s.correct+' de '+s.checked+' encerts.':'')+'</p><div class="buttons"><button id="home">Torna a les activitats</button>'+(s.retry.length?'<button id="retry" class="primary">Repassa els reptes que has fallat</button>':'')+'</div></section>';
+app.querySelector('#home').onclick=()=>home(s.m);app.querySelector('#retry')?.addEventListener('click',()=>start(s.n,s.m,s.retry));
+}
+home();
+</script></html>
