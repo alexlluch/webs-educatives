@@ -1,7 +1,7 @@
 <!doctype html><html lang="ca"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Detectius de paraules · Valencià 1r ESO</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101b27;color:#f5f7fb;font:clamp(17px,2.4vw,25px)/1.5 system-ui,sans-serif}main,footer{max-width:62rem;margin:auto;padding:clamp(16px,4vw,38px)}small,.hint,footer{color:#c3d6e5}h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.04}h2{font-size:clamp(1.55rem,4vw,2.65rem);line-height:1.15}.eyebrow{color:#8ce5cd;letter-spacing:.07em;font-weight:700;font-size:.75em}section,.card{background:#1b2b3c;border:1px solid #546a7b;border-radius:20px;padding:clamp(17px,4vw,32px);margin-top:16px}.grid,.buttons{display:flex;flex-wrap:wrap;gap:.6em;margin-top:.85em}button,input{font:inherit;border:1px solid #8295a7;border-radius:10px;padding:.45em .7em}button{background:#2b4258;color:#fff;cursor:pointer}button.primary,button[aria-pressed=true]{background:#8ce5cd;color:#0b2831;font-weight:750}button:disabled{opacity:.68;cursor:default}input{width:100%;margin:.3em 0;background:#0f1b28;color:#fff}label{display:block}:focus-visible{outline:3px solid #ffd583;outline-offset:3px}.word{font-size:clamp(1.6rem,6vw,3.8rem);font-weight:800;line-height:1.14;overflow-wrap:anywhere}.solution{border-left:5px solid #8ce5cd;padding-left:.8em;margin-top:1em}.wrong{color:#ffd583}progress{width:100%;accent-color:#8ce5cd}.summary li{margin:.5em 0}.tan{border-color:#f6cb74}.tan .eyebrow{color:#f6cb74}footer{font-size:.77em}a{color:#8ce5cd}
-</style><main id="app"></main><footer>Àlex Lluch · Valencià de 1r d’ESO · Flama, UD2, p. 40–41</footer>
+.a42-word{margin:.4em 0;letter-spacing:.015em}.a42-steps{display:flex;flex-wrap:wrap;gap:.45em;list-style:none;padding:0;margin:.9em 0}.a42-steps li{font-size:.77em;padding:.22em .55em;border-radius:20px;background:#283d51;color:#d9e7ef}.a42-steps [aria-current=step]{background:#ffd583;color:#342209;font-weight:800}.a42-parts{display:flex;flex-wrap:wrap;gap:.35em;align-items:start;margin:.65em 0}.a42-piece{display:inline-flex;flex-direction:column;align-items:center;font-weight:800;border-radius:10px;padding:.3em .55em;background:#344b63}.a42-piece b{font-size:clamp(1.3rem,5vw,2.4rem)}.a42-piece small{font-size:.67em;color:inherit}.a42-piece.affix{background:#a4f0d7;color:#132b27}.a42-piece.ending{background:#ffdfaa;color:#412d10}.a42-example{margin:0 0 .7em}.a42-example summary{cursor:pointer;color:#a4f0d7}.a42-word:focus,.a42-instruction:focus{outline:none}.a42-nav{margin-top:1em}.a42-hint{margin-bottom:0}.jump{margin:.65em 0;display:flex;align-items:center;gap:.55em;flex-wrap:wrap;font-size:.81em}.jump select,#mode{max-width:100%;font:inherit;background:#25394e;color:#fff;border:1px solid #96aebf;border-radius:8px;padding:.3em .55em}.pick-title{margin:.6em 0 .25em}.pick-title:focus{outline:none}.hint samp{font:inherit}</style><main id="app"></main><footer>Àlex Lluch · Valencià de 1r d’ESO · Flama, UD2, p. 40–41</footer>
 <script>
 const ask=(word,prompt,answer,why,accepted=null)=>({word,prompt,answer,why,accepted});
 const af=(w,p,lex,why)=>ask(w,'Quin afix derivatiu et demana el llibre?',p,'Lexema o base: '+lex+'. '+why,[p]);
@@ -71,26 +71,111 @@ function home(m='classe'){
 app.innerHTML='<p class="eyebrow">VALENCIÀ · 1r ESO · UD2</p><h1>Detectius de paraules</h1><p>Proposa una resposta, raona-la i gira la targeta per comprovar-la.</p><label>Mode <select id="mode"><option value="classe">Projecta a classe</option><option value="individual">Pràctica individual</option></select></label><section><p class="eyebrow">BLOC 1</p><h2>La derivació</h2><p>El lexema aporta el significat bàsic. Un afix derivatiu forma un mot nou: prefix davant, sufix darrere i, en la classificació del llibre, infix a l’interior.</p><div class="grid">'+[42,43,44,45].map(n=>card(n,groups[n])).join('')+'</div></section><section class="tan"><p class="eyebrow">BLOC INDEPENDENT</p><h2>Tan o tant?</h2><p><b>Tan</b> modifica un adjectiu o un adverbi. <b>Tant</b> modifica un verb; davant d’un nom pot variar: <i>tant, tanta, tants, tantes</i>.</p>'+card(46,groups[46])+'</section>';
 document.querySelector('#mode').value=m;app.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>start(Number(b.dataset.group),mode()));
 }
-function start(n,m,subset){state={n,m,rounds:subset||groups[n].rounds,i:0,correct:0,checked:0,retry:[]};round();}
-function round(){
-const {n,m,rounds,i}=state,g=groups[n],r=rounds[i];
-app.innerHTML='<button id="back">← Activitats</button><section><p class="eyebrow">PÀGINA '+g.page+' · ACTIVITAT '+n+' · REPTE '+(i+1)+' DE '+rounds.length+'</p><progress value="'+i+'" max="'+rounds.length+'" aria-label="Progrés"></progress><h2>'+g.title+'</h2><p class="hint">'+g.info+'</p><p class="word">'+r.word+'</p><form><label for="try">'+r.prompt+'</label><input id="try" autocomplete="off" spellcheck="false"><div class="buttons"><button class="primary">'+(r.accepted?'Comprova la resposta':'Compara amb el model')+'</button>'+(m==='classe'?'<button id="show" type="button">Mostra la solució</button>':'')+'</div></form><div id="feedback" aria-live="polite"></div></section>';
-document.querySelector('#back').onclick=()=>home(m);
-const form=app.querySelector('form'), input=app.querySelector('#try'), fb=app.querySelector('#feedback');
-function reveal(val){
-const yes=val&&r.accepted?r.accepted.map(norm).includes(norm(val)):null;
-if(yes!==null){state.checked++;if(yes)state.correct++;else state.retry.push(r);}
-[...form.elements].forEach(el=>el.disabled=true);
-fb.innerHTML='<div class="solution"><p class="'+(yes===false?'wrong':'')+'">'+(yes===true?'Has encertat!':yes===false?'Revisa la diferència amb la teua resposta.':'Solució per a comparar.')+'</p><p class="word">'+esc(r.answer)+'</p><p>'+esc(r.why)+'</p></div><button id="next" class="primary">'+(i+1===rounds.length?'Resultat':'Repte següent')+'</button>';
-const next=app.querySelector('#next');next.onclick=()=>{state.i++;state.i===rounds.length?finish():round()};next.focus();
+function start(n,m,subset){if(n===42)return activity42(m,subset);state={n,m,rounds:subset||groups[n].rounds,i:0,correct:0,checked:0,retry:[]};round();}
+function jumpMenu(id,list,i,label){
+ return '<label class="jump" for="'+id+'">Ves a '+(list.length===1?'la targeta':'una targeta')+' <select id="'+id+'">'+list.map((r,j)=>'<option value="'+j+'"'+(j===i?' selected':'')+'>'+(j+1)+' · '+esc(label(r,j))+'</option>').join('')+'</select></label>';
 }
-form.onsubmit=e=>{e.preventDefault();if(!input.value.trim()){fb.textContent='Proposa una resposta abans de comprovar-la.';input.focus();return;}reveal(input.value);};
-app.querySelector('#show')?.addEventListener('click',()=>reveal(null));
+const stableChoices=(values,answer,i)=>{const a=[...new Set(values)].filter(x=>x!==answer).slice(0,3).sort((a,b)=>a.localeCompare(b,'ca'));a.splice(i%4,0,answer);return a;};
+const purpose46=['Nom','Nom','Verb','Nom','Adjectiu','Nom','Adjectiu','Adjectiu','Locució adverbial','Nom','Nom'];
+const meaning44=new Map(prefixes.flatMap(([p,m,examples])=>examples.map(x=>[x.split(':')[0],m])));
+
+function round(focus=false){
+const {n,m,rounds,i}=state,g=groups[n],r=rounds[i];
+const index=g.rounds.indexOf(r);
+const choiceOptions=n===43?stableChoices(['cara','ball','camí','ull'],r.answer,index):n===46?['tan','tant','tanta','tants','tantes']:null;
+const textPrompt=n===44?(r.accepted?'Quina paraula queda si li lleves el prefix?':'Crea dos mots amb este prefix.'):n===45?'Explica què vol dir este mot amb les teues paraules.':r.prompt;
+const problem=n===43?'Quina és la paraula primitiva de la família?':n===46?'Quina forma falta en la frase?':textPrompt;
+const hint=n===43?'Digues què compartixen les dos paraules abans de triar.':n===46?(index<8?'Buit '+(index+1)+' del llibre · Aplica la mateixa regla a esta frase nova.':'Repte extra · Busca la paraula que acompanya el buit.'):n===45?'Pista per a començar: «Per un mateix…» o «Propi…».':n===44&&!r.accepted?'Evita els exemples que ja apareixen a l’activitat. Després, compara els teus amb els models.':n===44?'Escriu només la base, sense el prefix.':'';
+app.innerHTML='<button id="back">← Activitats</button><section><p class="eyebrow">PÀGINA '+g.page+' · ACTIVITAT '+n+' · REPTE '+(i+1)+' DE '+rounds.length+'</p><progress value="'+i+'" max="'+rounds.length+'" aria-label="Progrés"></progress><h2>'+g.title+'</h2>'+jumpMenu('jump',rounds,i,(x,j)=>n===46?'Frase '+(g.rounds.indexOf(x)+1):n===44&&x.accepted===null?'Crea mots amb '+x.word:x.word)+'<p class="word">'+esc(r.word)+'</p><h3 id="task" class="pick-title" tabindex="-1">'+esc(problem)+'</h3><p class="hint">'+esc(hint)+'</p><div id="play">'+(choiceOptions?'<div class="buttons" role="group" aria-labelledby="task">'+choiceOptions.map((x,j)=>'<button data-answer="'+j+'">'+esc(x)+'</button>').join('')+'</div>':'<form><input id="try" aria-labelledby="task" placeholder="'+(r.accepted?'Escriu la base':'Escriu la teua proposta')+'" autocomplete="off" spellcheck="false"><button class="primary">'+(r.accepted?'Continua →':'Compara amb el model')+'</button></form>')+(m==='classe'?'<div class="a42-nav"><button id="show" type="button">Mostra la solució</button></div>':'')+'</div><div id="feedback" aria-live="polite"></div></section>';
+const q=selector=>app.querySelector(selector);
+q('#back').onclick=()=>home(m);
+q('#jump').onchange=e=>{state.i=Number(e.target.value);round(true);};
+const fb=q('#feedback'), play=q('#play');
+function reveal(val,reason=null){
+ const right=val&&r.accepted?r.accepted.map(norm).includes(norm(val)):null;
+ const expected=n===46?purpose46[index]:n===44?meaning44.get(r.word):null;
+ const reasonRight=reason===null||reason===expected;
+ const yes=right===null?null:right&&reasonRight;
+ if(yes!==null){state.checked++;if(yes)state.correct++;else if(!state.retry.includes(r))state.retry.push(r);}
+ play.hidden=true;
+ const title=yes===true?'Has encertat!':yes===false?(right?'Has encertat la paraula; revisa el motiu.':'Compara la resposta amb la solució.'):'Solució per a comparar.';
+ const compare=val&&(!r.accepted||yes===false)?'<p><b>La teua resposta:</b> '+esc(val)+(reason?' · '+esc(reason):'')+'</p>':'';
+ fb.innerHTML='<div class="solution"><p class="'+(yes===false?'wrong':'')+'">'+title+'</p>'+compare+'<p class="word">'+esc(r.answer)+'</p><p>'+esc(r.why)+'</p></div><div class="buttons"><button id="next" class="primary">'+(i+1===rounds.length?'Resultat':'Repte següent →')+'</button><button id="repeat">Torna a provar esta targeta</button></div>';
+ q('#next').onclick=()=>{state.i++;state.i===rounds.length?finish():round(true);};
+ q('#repeat').onclick=()=>round(true);
+ q('#next').focus();
+}
+function second(val){
+ if(n!==46&&!(n===44&&r.accepted)){reveal(val);return;}
+ const options=n===46?['Nom','Verb','Adjectiu','Locució adverbial']:stableChoices(['posterioritat','anterioritat','repetició o tornar a fer','negació','oposició','per damunt o en excés'].filter(x=>x!==meaning44.get(r.word)),meaning44.get(r.word),index);
+ play.innerHTML='<p><b>La teua tria:</b> '+esc(val)+'</p><h3 id="why-task" class="pick-title" tabindex="-1">'+(n===46?'Què modifica la forma que has triat?':'Què aporta el prefix al significat?')+'</h3><div class="buttons" role="group" aria-labelledby="why-task">'+options.map((x,j)=>'<button data-why="'+j+'">'+esc(x)+'</button>').join('')+'</div><div class="a42-nav"><button id="change">← Canvia la resposta</button>'+(m==='classe'?' <button id="show">Mostra la solució</button>':'')+'</div>';
+ app.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>reveal(val,options[Number(b.dataset.why)]));
+ q('#change').onclick=()=>round(true);
+ if(q('#show'))q('#show').onclick=()=>reveal(null);
+ q('#why-task').focus();
+}
+app.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>second(choiceOptions[Number(b.dataset.answer)]));
+const form=q('form');
+if(form)form.onsubmit=e=>{e.preventDefault();const input=q('#try');if(!input.value.trim()){fb.textContent='Proposa una resposta abans de continuar.';input.focus();return;}fb.textContent='';second(input.value.trim());};
+if(q('#show'))q('#show').onclick=()=>reveal(null);
+if(focus)q('#task').focus();
 }
 function finish(){
 const s=state;
 app.innerHTML='<section class="summary"><p class="eyebrow">ACTIVITAT '+s.n+'</p><h2>Missió completada</h2><p>Has revisat '+s.rounds.length+' reptes.'+(s.checked?' En les respostes comprovades: '+s.correct+' de '+s.checked+' encerts.':'')+'</p><div class="buttons"><button id="home">Torna a les activitats</button>'+(s.retry.length?'<button id="retry" class="primary">Repassa els reptes que has fallat</button>':'')+'</div></section>';
 app.querySelector('#home').onclick=()=>home(s.m);app.querySelector('#retry')?.addEventListener('click',()=>start(s.n,s.m,s.retry));
 }
+const words42=[
+ {parts:['ballar','i','ns'],a:1,kind:'Sufix',solution:'-í',base:'ball-',note:'Davant de la terminació plural -ns, la i ja no porta accent: ballarí → ballarins. No marques el plural com a sufix derivatiu.'},
+ {parts:['des','aparegu','t'],a:0,kind:'Prefix',solution:'des-',base:'aparegu- (d’aparéixer)',note:'Des- va davant i canvia el significat. La -t pertany a la terminació del participi.'},
+ {parts:['im','possible'],a:0,kind:'Prefix',solution:'im-',base:'possible',note:'Im- indica negació. Ací s’escriu im- perquè possible comença per p.'},
+ {parts:['in','visible'],a:0,kind:'Prefix',solution:'in-',base:'visible',note:'In- indica negació: invisible vol dir que no es pot vore.'},
+ {parts:['aplaudi','ment','s'],a:1,kind:'Sufix',solution:'-ment',base:'aplaudi- (d’aplaudir)',note:'-ment forma el nom. La -s només indica que hi ha més d’un aplaudiment.'},
+ {parts:['bog','eria'],a:1,kind:'Sufix',solution:'-eria',base:'bog- (de boig)',note:'En este mot, -eria forma un nom a partir de l’adjectiu boig.'},
+ {parts:['calm','ar'],a:1,kind:'Sufix',solution:'-ar',base:'calm- (de calma)',note:'En esta activitat, el llibre marca -ar perquè de calma es forma el verb calmar.'},
+ {parts:['re','carreg','ats'],a:0,kind:'Prefix',solution:'re-',base:'carreg- (de carregar)',note:'Re- va al davant. -ats és la terminació del participi en masculí plural.'},
+ {parts:['re','accionar'],a:0,kind:'Prefix',solution:'re-',base:'accionar',note:'En este exercici, el llibre ens demana marcar re- al davant de la base accionar.'}
+];
+function activity42(m, subset){
+ const list=subset||words42,missed=[];
+ let index=0,kind=null,phase=1,hits=0,tried=0;
+ const find=id=>app.querySelector('#'+id);
+ const set=(id,fn)=>{const a=find(id);if(a)a.onclick=fn;};
+ const caps=['És un prefix o un sufix?','Quin tros de la paraula és l’afix?','Com queda la paraula?'];
+ const steps=()=>'<ol class="a42-steps">'+['Tria el tipus','Marca el tros','Comprova'].map((x,i)=>'<li'+(phase===i+1?' aria-current="step"':'')+'>'+(i+1)+'. '+x+'</li>').join('')+'</ol>';
+ const go=()=>{index++;phase=1;kind=null;index===list.length?done():render(true);};
+ function render(focus=false){
+  const r=list[index], word=r.parts.join('');
+  app.innerHTML='<button id="back42">← Activitats</button><section aria-labelledby="heading42"><p class="eyebrow">PÀGINA 40 · ACTIVITAT 42 · PARAULA '+(index+1)+' DE '+list.length+'</p><progress value="'+index+'" max="'+list.length+'" aria-label="Progrés"></progress><h2 id="heading42">Detecta l’afix</h2><details class="a42-example"><summary>Com es juga? Exemple resolt</summary><p><b>Derivar</b> és formar una paraula nova afegint un afix. En <b>antiadherent</b>, el prefix <b>anti-</b> va davant d’<b>adherent</b>. En <b>mirallet</b>, el sufix <b>-et</b> va darrere del lexema <b>mirall-</b>. El lexema conserva el significat bàsic.</p></details>'+jumpMenu('jump42',list,index,x=>x.parts.join(''))+steps()+'<p class="word a42-word">'+esc(word)+'</p><h3 id="prompt42" class="a42-instruction" tabindex="-1">'+caps[phase-1]+'</h3><div id="play42">'+(phase===1?'<p class="hint">Mira la paraula destacada al llibre i posa-li nom al tros afegit.</p><div class="buttons"><button id="prefix42">Prefix · al davant</button><button id="sufix42">Sufix · al darrere</button></div>':'<p class="hint">Has triat <b>'+kind.toLowerCase()+'</b>. Ara toca el tros que marcaria el teu llapis.</p><div class="a42-parts" role="group" aria-label="Trossos de '+esc(word)+'">'+r.parts.map((x,i)=>'<button data-part42="'+i+'">'+esc(x)+'</button>').join('')+'</div><button id="again42">← Canvia la tria</button>')+(m==='classe'?'<div class="a42-nav"><button id="show42">Mostra la solució</button></div>':'')+'</div><div id="answer42" aria-live="polite"></div></section>';
+  set('back42',()=>home(m));set('show42',()=>reveal(null));find('jump42').onchange=e=>{index=Number(e.target.value);kind=null;phase=1;render(true);};
+  const select=value=>{kind=value;phase=2;render(true);};
+  set('prefix42',()=>select('Prefix'));set('sufix42',()=>select('Sufix'));set('again42',()=>{kind=null;phase=1;render(true);});
+  app.querySelectorAll('[data-part42]').forEach(b=>b.onclick=()=>reveal(Number(b.dataset.part42)));
+  if(focus)find('prompt42').focus();
+ }
+ function reveal(part){
+  const r=list[index];
+  if(part!==null){tried++;if(part===r.a&&kind===r.kind)hits++;else missed.push(r);}
+  const right=part!==null&&part===r.a&&kind===r.kind;
+  let feedback=part===null?'Solució':right?'Exacte!':part===r.a?'Has marcat el tros correcte; revisa si és prefix o sufix.':kind===r.kind?'Has encertat el tipus; fixa’t ara en el tros marcat.':'Compara la teua tria amb la paraula desmuntada.';
+  phase=3;
+  const old=app.querySelector('.a42-steps');old.outerHTML=steps();
+  find('prompt42').textContent=caps[2];
+  find('play42').hidden=true;
+  const pieces=r.parts.map((part,i)=>{
+   const ending=i===2&&r.a!==2;
+   const label=i===r.a?r.kind:ending?'Terminació':(r.parts.length===2&&i===1&&(part==='possible'||part==='visible'||part==='accionar'))?'Base':'Base o lexema';
+   return '<span class="a42-piece '+(i===r.a?'affix':ending?'ending':'')+'"><b>'+esc(part)+'</b><small>'+label+'</small></span>';
+  }).join('');
+  find('answer42').innerHTML='<div class="solution"><p><strong>'+feedback+'</strong></p><div class="a42-parts">'+pieces+'</div><p><strong>'+r.kind+': '+esc(r.solution)+'</strong> · <strong>Lexema o base:</strong> '+esc(r.base)+'</p><p>'+esc(r.note)+'</p></div><button class="primary" id="next42">'+(index+1===list.length?'Resultat':'Paraula següent →')+'</button>';
+  set('next42',go);find('next42').focus();
+ }
+ function done(){
+  app.innerHTML='<section><p class="eyebrow">ACTIVITAT 42 · PÀGINA 40</p><h2>Correcció completada</h2><p>Has revisat '+list.length+' paraules.'+(tried?' Has encertat el tipus i el tros en '+hits+' de '+tried+'.':'')+'</p><p>Abans de passar a l’activitat 43: explica amb un exemple què és derivar i com es nota si l’afix és un prefix o un sufix.</p><div class="buttons"><button id="home42">Torna a les activitats</button><button class="primary" id="next43">Ves a l’activitat 43 →</button>'+(missed.length?'<button id="retry42">Repassa les paraules fallades</button>':'')+'</div></section>';
+  set('home42',()=>home(m));set('next43',()=>start(43,m));set('retry42',()=>activity42(m,missed));find('next43').focus();
+ }
+ render();
+}
+
 home();
 </script></html>
