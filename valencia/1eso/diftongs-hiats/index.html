@@ -1,0 +1,206 @@
+<!doctype html><html lang="ca-valencia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Resol pistes amb la roda de lletres i domina els diftongs, els hiats i l’accentuació."><title>La roda de síl·labes</title><style>:root{color-scheme:dark;--bg:#101c29;--panel:#17283a;--text:#f7f6ec;--muted:#a6bac9;--mint:#a9f5d0;--yellow:#ffd28a;--line:#3d5669;--error:#ffc0bd;font:17px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 82% 4%,#23434b 0,transparent 58%),var(--bg);min-height:100vh}a,button,input{font:inherit}button{touch-action:manipulation;cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.shell{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:66px;color:var(--muted);font-size:.84rem;border-bottom:1px solid var(--line);letter-spacing:.035em}footer{margin-top:24px;border:0;border-top:1px solid var(--line);flex-wrap:wrap}.brand{text-decoration:none;color:var(--text);font-weight:850;letter-spacing:.08em}.mark{color:var(--mint);margin-right:7px}.course{font-weight:750;text-align:right}
+main{padding-top:clamp(20px,4vw,38px)}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6.6vw,4.35rem);line-height:1;letter-spacing:-.055em;max-width:14ch}h2{font-size:clamp(1.35rem,4vw,2.1rem);line-height:1.16;letter-spacing:-.035em}.eyebrow{color:var(--mint);letter-spacing:.13em;font-weight:840;text-transform:uppercase;font-size:.81rem;margin-bottom:10px}.lead{max-width:58ch;color:var(--muted);margin:14px 0 23px}.home{padding:10px 0}.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.level{display:flex;gap:11px;align-items:flex-start;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:91px}.level:hover,.choice:hover,.ghost:hover{border-color:var(--mint)}.level strong{display:block;color:var(--text);font-size:1.09rem}.level small{display:block;color:var(--muted);font-size:.86rem}.code{background:#244658;color:var(--mint);border-radius:9px;padding:5px 8px;font-size:.85rem;font-weight:850}.rules{margin-top:16px;color:var(--muted);padding:10px 0}.rules summary{cursor:pointer;color:var(--text);font-weight:740}.rules ul{margin:8px 0 0;padding-left:22px}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.hud strong{color:var(--mint)}.ghost,.choice{padding:8px 13px;border:1px solid var(--line);background:#192d40;color:var(--text);border-radius:10px;min-height:44px}.action{padding:9px 16px;border:1px solid transparent;background:var(--mint);color:#082d23;font-weight:850;border-radius:10px;min-height:44px}.action:hover{background:#d7ffe9}.hud meter{width:clamp(65px,18vw,180px);height:12px;accent-color:var(--mint)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(15px,4vw,38px);padding:clamp(16px,4vw,29px);border:1px solid var(--line);border-radius:22px;background:#142333}.panel{min-width:0}.panel p:not(.eyebrow){margin-top:8px}.clue{font-size:clamp(1.22rem,3vw,1.52rem);font-weight:740}.muted{color:var(--muted)}.wheel{--size:clamp(228px,35vw,350px);width:var(--size);height:var(--size);position:relative;display:grid;place-items:center;margin:auto}.wheel:before,.wheel:after{content:"";position:absolute;inset:5%;border:1px dashed #416178;border-radius:50%;pointer-events:none}.wheel:after{inset:15%;border-style:solid;border-color:#263e51}.wheel .core{font-size:.83rem;color:var(--mint);font-weight:750;text-transform:uppercase;letter-spacing:.11em;text-align:center;max-width:90px;z-index:1}.letter{position:absolute;translate:-50% -50%;width:clamp(41px,5vw,51px);height:clamp(41px,5vw,51px);border:1px solid #618295;border-radius:50%;color:var(--text);background:#234255;font-size:1.2rem;font-weight:850;z-index:2}.letter:hover,.letter:active{background:var(--mint);color:#082d23}.answer{display:block;width:100%;margin-top:12px;padding:10px 12px;border:1px solid #7899a9;border-radius:10px;background:#0d1926;color:var(--text);font-size:1.18rem;letter-spacing:.05em}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.feedback{min-height:25px;padding-top:7px;color:var(--yellow);font-weight:650}.feedback.good{color:var(--mint)}.feedback.bad{color:var(--error)}
+.cuts{display:flex;align-items:center;flex-wrap:wrap;margin-top:16px;justify-content:flex-start}.cuts b,.token{font-size:clamp(1.25rem,4vw,2.1rem);line-height:1.2}.gap{border:1px dashed #638195;background:#182b3d;color:#aac0cf;border-radius:6px;min-width:23px;min-height:44px;padding:0 3px;margin:2px}.gap[aria-pressed=true]{color:#102a1e;background:var(--mint);border-style:solid}.gap.fixed{border:0;background:transparent}.token{padding:8px 12px}.accented{font-size:clamp(1.75rem,5vw,3rem);color:var(--mint);font-weight:850;overflow-wrap:anywhere;letter-spacing:.025em}.summary{max-width:740px}.errors{margin:17px 0;padding-left:20px}.tag{color:var(--mint)}.help{color:var(--muted);font-size:.92rem}.stage{color:var(--muted);font-size:.88rem}.stage strong{color:var(--text)}.wordform{overflow-wrap:anywhere}.review .choice{font-weight:700}
+@media(max-width:680px){.board{grid-template-columns:1fr;gap:10px}.wheel{--size:235px;grid-row:auto}.levels{grid-template-columns:1fr}.course{font-size:.74rem}.hud{margin-bottom:8px}.board .panel{order:0}.board .wheel{order:1}.cuts{gap:0}.gap{min-width:19px;margin:1px}.hide-mobile{display:none}}@media(prefers-reduced-motion:no-preference){.letter{transition:background .15s,color .15s}.board{animation:appear .24s ease}@keyframes appear{from{opacity:.75;transform:translateY(3px)}}}
+.cx-entry{width:100%;margin:0 0 14px;border:1px solid #609e90;background:#1a3b3d;min-height:auto;align-items:center}.cx-entry strong{font-size:1.2rem}.cx-entry:hover{background:#21504c}.cx-modes{margin:0 0 16px}.choice[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#082d23;font-weight:750}.correct-board{display:block;max-width:810px}.correct-board .answer{max-width:520px}.cx-solution{border-left:4px solid var(--mint);background:#17383b;padding:12px 16px;margin-top:8px;border-radius:4px 12px 12px 4px}.correct-board button:disabled,.correct-board input:disabled{opacity:.68;cursor:default}.correct-board #cx-form>.buttons:last-child{margin-top:16px}
+</style></head><body>
+<div class="shell"><header><a class="brand" href="./" aria-label="Inici de La roda de síl·labes"><span class="mark" aria-hidden="true">◉</span> LA RODA DE SÍL·LABES</a><span class="course">VALENCIÀ · 1r D’ESO</span></header>
+<main id="game"></main>
+<footer>Àlex Lluch · Valencià de 1r d’ESO <span>Inspirat en <i>Flama</i>, UD2, p. 38–39</span></footer></div><script>const rows=[[0,"his-tò-ri-a","Relat de fets reals o inventats.","i-a","H",1],[0,"con-ti-nu-ar","Seguir amb una cosa, sense parar.","u-a","H"],[0,"a-va-lu-a-ci-ó","Prova o procés que servix per a valorar què has aprés.","u-a","H"],[0,"ur-gèn-ci-a","Situació que no pot esperar.","i-a","H",1],[1,"Va-lèn-ci-a","Capital valenciana on hi ha el Jardí del Túria.","i-a","H",1],[1,"es-tà-tu-a","Figura feta de pedra, metall o un altre material.","u-a","H",1],[1,"in-dús-tri-a","Activitat que transforma materials i fabrica productes.","i-a","H",1],[1,"fa-mí-li-a","Grup de persones unides per parentiu.","i-a","H",1],[1,"me-mò-ri-a","Capacitat de conservar i recuperar records.","i-a","H",1],[1,"po-e-ma","Text literari que sovint s’escriu en versos.","o-e","H"],[1,"gru-a","Màquina que alça i trasllada objectes pesants.","u-a","H"],[2,"qües-ti-o-na-ri","Conjunt de preguntes que algú ha de respondre.","üe","C"],[2,"llen-gües","Sistemes que usem per a parlar, com el valencià o el francés.","üe","C"],[2,"ai-re-jar","Fer que entre aire fresc en una habitació.","ai","D"],[2,"quo-ci-ent","Resultat d’una divisió.","uo","C"],[2,"teu-la-da","Coberta d’una casa feta de teules.","eu","D"],[2,"qua-ran-ta|qua-tre","Nombre que va després del quaranta-tres.","ua de la primera síl·laba","C"],[2,"am-bi-güi-tat","Qualitat d’un missatge que es pot interpretar de més d’una manera.","üi","C"],[2,"fi-deu","Tira prima de pasta que pots trobar en una sopa.","eu","D"],[2,"qua-li-tat","Allò que fa que un producte o treball siga bo.","ua","C"],[2,"pin-güí","Ocell marí que nada molt bé i no vola.","üí","C"],[2,"boi-ra","Gotetes d’aigua en l’aire que dificulten la visió prop de terra.","oi","D"],[2,"pou","Forat profund d’on es pot traure aigua.","ou","D"],[2,"cou-re","Cuinar un aliment fins que estiga fet.","ou","D"],[2,"seu-re","Posar-se en una cadira o en un banc.","eu","D"],[2,"quo-ti-di-à","Que passa cada dia o forma part de la vida de cada dia.","uo","C"],[2,"pa-rai-gües","Objecte plegable que ens protegix de la pluja.","ai","D"],[2,"pa-rai-gües","El mateix objecte per a la pluja. Ara observa un altre grup de vocals.","üe","C"],[2,"quo-ta","Quantitat que pagues regularment, per exemple, per ser membre d’un club.","uo","C"],[2,"eu-ro","Moneda que utilitzem per a pagar a Espanya.","eu","D"],[3,"hie-na","Mamífer conegut per un crit que recorda una rialla.","i davant de e","I"],[3,"io-de","Element químic que trobem, per exemple, en la sal iodada.","i inicial","I"],[3,"ba-ie-ta","Drap que usem per a netejar superfícies.","i entre vocals","I"],[3,"io-gurt","Aliment cremós que es fa fermentant la llet.","i inicial","I"],[3,"ve-uen","Amb els ulls, elles ___ un ocell. Forma del verb vore.","u entre vocals","U"],[3,"di-uen","Amb paraules, elles ___ què pensen. Forma del verb dir.","u entre vocals","U"]];
+
+'use strict';
+const cxNames={H:'Hiat',C:'Diftong creixent',D:'Diftong decreixent',I:'i consonàntica',N:'Ni diftong ni hiat'};
+const cx34=[['d…','eu','deu','D'],['dib…xar','ui','dibuixar','D'],['somr…re','iu','somriure','D'],['…xò','ai','això','D'],['q…n','ua','quan','C'],['c…','au','cau','D'],['…xí','ai','així','D'],['q…stió','üe','qüestió','C'],['…tèntica','au','autèntica','D']];
+const cx35=[
+[['iarda','unitat','metres'],['iarda'], 'En iarda, la i obri la primera síl·laba: iar-da.'],
+[['ianqui','ioga','iot','matí'],['ianqui','ioga','iot'],'La i inicial obri síl·laba davant d’una vocal: ian-qui, io-ga, iot.'],
+[['iogurts','baies','roges'],['iogurts','baies'],'En io-gurts, la i és inicial; en ba-ies, va entre dos vocals.'],
+[['Mireia','joies','iaia','boniques'],['Mireia','joies','iaia'],'Mi-re-ia, jo-ies i ia-ia. En iaia, hi ha una i inicial i una altra entre vocals.']
+];
+const cx37=[
+['cou-re','D','ou'],['cui-na','D','ui'],['in-dús-tri-a','H','i-a'],['or-to-gra-fi-a','H','i-a'],['po-e-ma','H','o-e'],['re-vi-si-ó','H','i-ó'],['te-a-tre','H','e-a'],['qua-li-tat','C','ua'],['boi-na','D','oi'],['hie-na','I','i inicial després de h'],['a-e-ri','H','a-e'],['ac-tu-al','H','u-a'],['con-duc-ci-ó','H','i-ó'],['io-de','I','i inicial'],['en-lai-re','D','ai'],['gru-a','H','u-a']
+];
+const cx38=[
+['vi-vi-a','H','i-a'],['di-a','H','i-a'],['cri-a-tu-res','H','i-a'],['quan','C','ua'],['te-ni-a','H','i-a'],['lliu-re','D','iu'],['ai-gua','CD','ai decreixent i ua creixent'],['fe-ien','N','i consonàntica; la separació és fe-ien'],['po-di-a','H','i-a'],['dei-xa-va','D','ei'],['ei-xu-ga-ren','D','ei'],['es-tiu','D','iu'],['ha-bi-ta-ci-ó','H','i-ó'],['re-co-nei-xi-a','DH','ei decreixent i i-a en hiat'],['fa-mi-li-ar','H','i-a'],['seu','D','eu'],['ma-teix','D','ei'],['dei-xant-se','D','ei'],['cau-re','D','au'],['ha-vi-a','H','i-a'],['sa-bi-a','H','i-a'],['me-mò-ri-a','H','i-a']
+];
+const cxMenu=[
+[34,'Completa el diftong','9 buits del text · pàg. 38',cx34],
+[35,'Localitza la i consonàntica','4 frases · pàg. 38',cx35],
+[36,'Resol les quatre rodes','Paraula, síl·labes i accent · pàg. 39',rows.filter(r=>r[0]===0)],
+[37,'Classifica les paraules','16 paraules · pàg. 39',cx37],
+[38,'Busca els grups vocàlics del text','Hiats i diftongs creixents/decreixents · pàg. 39',cx38]
+];
+let cx;
+let cxMode='individual';
+const cxMarkup=(title,body)=>'<div class="hud"><button class="ghost" id="cx-menu">Activitats 34–38</button><span class="tag">'+(cxMode==='class'?'Projecció':'Pràctica individual')+'</span><span>Activitat '+cx.n+' · '+(cx.index+1)+'/'+cx.rows.length+'</span></div><section class="board correct-board"><div class="panel"><p class="eyebrow">Correcció del llibre</p><h2 id="stage" tabindex="-1">'+title+'</h2>'+body+'<p class="feedback" role="status" id="feedback"></p><div id="cx-reveal"></div></div></section>';
+function mountCorrection(){
+const target=app.querySelector('.levels');
+target.insertAdjacentHTML('beforebegin','<button class="level cx-entry" id="cx-entry"><span class="code">34–38</span><span><strong>Corregim el llibre</strong><small>Obri l’exercici, proposa la resposta i comprova-la.</small></span></button>');
+bind('cx-entry',correctionMenu);
+}
+function correctionMenu(){
+app.innerHTML='<section class="home"><p class="eyebrow">Flama · UD2 · Pàgines 38 i 39</p><h1 id="stage" tabindex="-1">Corregim el llibre</h1><p class="lead">Tingues el llibre obert. Tria una activitat i compara les teues respostes. En projecció pots revelar la solució quan la classe haja proposat la seua.</p><div class="buttons cx-modes" role="group" aria-label="Mode de correcció"><button class="choice" id="cx-ind" aria-pressed="'+(cxMode==='individual')+'">Individual</button><button class="choice" id="cx-cls" aria-pressed="'+(cxMode==='class')+'">Projecta a classe</button></div><div class="levels">'+cxMenu.map(r=>'<button class="level" data-cx="'+r[0]+'"><span class="code">'+r[0]+'</span><span><strong>'+r[1]+'</strong><small>'+r[2]+'</small></span></button>').join('')+'</div><div class="buttons"><button class="ghost" id="cx-home">Torna a la roda</button></div></section>';
+const selectMode = mode=>{cxMode=mode;$('#cx-ind').setAttribute('aria-pressed',String(mode==='individual'));$('#cx-cls').setAttribute('aria-pressed',String(mode==='class'))};
+bind('cx-ind',()=>selectMode('individual'));bind('cx-cls',()=>selectMode('class'));bind('cx-home',home);
+app.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>cxStart(Number(b.dataset.cx)));focus('#stage');
+}
+function cxStart(n,list){
+cx={n,rows:list||cxMenu.find(x=>x[0]===n)[3],index:0,correct:0,retry:[]};cxRound();
+}
+const cxMulti=(items)=>'<div class="buttons" role="group" aria-label="Marca totes les opcions correctes">'+items.map(x=>'<button type="button" class="choice cx-pick" data-pick="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div>';
+const cxField=(label,hint,extra='')=>'<label class="help" for="cx-answer">'+label+'</label><input id="cx-answer" class="answer" '+extra+' placeholder="'+hint+'" autocapitalize="off" autocomplete="off" spellcheck="false">';
+function cxExplain(code){
+if(code==='C')return 'La u o la ü va després de q o g i es manté amb la vocal següent en la mateixa síl·laba.';
+if(code==='D')return 'Les dos vocals van juntes; la i o la u apareix al final del grup.';
+if(code==='H')return 'Les vocals marcades queden en dos síl·labes diferents.';
+if(code==='I')return 'La i obri síl·laba com una consonant, davant d’una vocal.';
+return '';
+}
+function cxRound(){
+const r=cx.rows[cx.index], n=cx.n;let question,body,solution,check;
+const setEq=(a,b)=>a.length===b.length&&b.every(x=>a.includes(x));
+const picks=()=>Array.from(app.querySelectorAll('.cx-pick[aria-pressed="true"]')).map(b=>b.dataset.pick);
+const entered=()=>norm($('#cx-answer').value);
+const checkSet=expected=>()=>picks().length?setEq(picks(),expected):null;
+if(n===34){
+ question='Quines vocals falten?';body='<p>Completa el buit que correspon al text del llibre.</p><p class="accented">'+r[0]+'</p>'+cxField('Escriu només les lletres que falten','', 'maxlength="2"');
+ solution='<strong class="accented">'+r[2]+'</strong><p><b>'+r[1]+'</b> · '+cxNames[r[3]]+'. '+cxExplain(r[3])+'</p>';
+ check=()=>entered()?entered()===r[1]:null;
+}else if(n===35){
+ question='On hi ha una i consonàntica?';body='<p>Busca la frase '+String.fromCharCode(97+cxMenu[1][3].indexOf(r))+'. Marca totes les paraules que en tenen.</p>'+cxMulti(r[0]);
+ solution='<p><strong class="accented">'+r[1].join(' · ')+'</strong></p><p>'+r[2]+'</p>';
+ check=checkSet(r[1]);
+}else if(n===36){
+ const w=word(r),spl=r[1];
+ question='Resol la pista i separa les síl·labes';body='<p class="clue">'+r[2]+'</p><p>Proposa la paraula i separa totes les síl·labes amb guionets. Revisa si porta accent.</p>'+cxField('Paraula amb guionets en els talls','Escriu ací la teua resposta');
+ const detail=r[5]?' La tònica és <b>'+syll(r).at(-3)+'</b>, l’antepenúltima: és esdrúixola i porta accent.':w==='avaluació'?' També hi ha hiat en <b>i-ó</b>. L’accent de la ó és perquè la paraula és aguda i acaba en vocal.':' La tònica és l’última i la paraula acaba en r: en este cas no porta accent.';
+ solution='<strong class="accented">'+spl+'</strong><p><b>'+r[3]+'</b> és un hiat.'+detail+'</p>';
+ check=()=>entered()?entered().replace(/\s*-\s*/g,'-')===norm(spl):null;
+}else{
+ const is37=n===37, wordShown=r[0].replace(/-/g,'');
+ question=is37?'Com classificaries esta paraula?':'Què trobes dins d’esta paraula?';
+ const choices=is37?['Diftong','Hiat','i o u consonàntica']:['Diftong creixent','Diftong decreixent','Hiat','Ni diftong ni hiat'];
+ const expected=is37?[r[1]==='I'?choices[2]:r[1]==='H'?choices[1]:choices[0]]:[...r[1]].map(l=>cxNames[l]);
+ body='<p class="accented">'+wordShown+'</p><p>'+(is37?'Marca una sola resposta.':'Marca tots els grups que hi trobes. En pot haver més d’un.')+'</p>'+cxMulti(choices);
+ solution='<strong class="accented">'+r[0]+'</strong><p><b>'+expected.join(' + ')+'</b>. '+r[2]+'. '+cxExplain(r[1])+'</p>';
+ check=checkSet(expected);
+}
+const ctrl='<div class="buttons"><button class="action" type="submit" id="cx-check">Comprova la resposta</button>'+(cxMode==='class'?'<button type="button" class="ghost" id="cx-show">Mostra la solució</button>':'')+'</div>';
+app.innerHTML=cxMarkup(question,'<form id="cx-form">'+body+ctrl+'</form>');focus('#stage');bind('cx-menu',correctionMenu);
+app.querySelectorAll('.cx-pick').forEach(b=>b.onclick=()=>{let on=b.getAttribute('aria-pressed')==='true';if(n===37)app.querySelectorAll('.cx-pick').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(!on));});
+const reveal=(result)=>{
+ if(result===true)cx.correct++;if(result===false)cx.retry.push(r);
+ speak(result===true?'Correcte!':result===false?'Compara la teua resposta amb la solució.':'Solució per a comentar en classe.',result===true?'good':result===false?'bad':'');
+ $('#cx-form').querySelectorAll('button,input').forEach(b=>b.disabled=true);
+ $('#cx-reveal').innerHTML='<div class="cx-solution">'+solution+'</div><div class="buttons"><button class="action" id="cx-next">'+(cx.index+1===cx.rows.length?'Resultat de l’activitat':'Repte següent')+'</button></div>';
+ bind('cx-next',()=>{cx.index++;if(cx.index<cx.rows.length)cxRound();else cxFinish();});focus('#cx-next');
+};
+$('#cx-form').onsubmit=e=>{e.preventDefault();const result=check();if(result===null)speak('Posa la teua resposta abans de comprovar-la.');else reveal(result)};
+$('#cx-show')?.addEventListener('click',()=>reveal(null));
+}
+function cxFinish(){
+ app.innerHTML='<section class="home summary"><p class="eyebrow">Activitat '+cx.n+'</p><h1 id="stage" tabindex="-1">Correcció completada</h1><p class="lead">'+(cxMode==='individual'?'Has encertat '+cx.correct+' de '+cx.rows.length+' reptes al primer intent.':'Heu revisat els '+cx.rows.length+' reptes de l’activitat.')+'</p><div class="buttons">'+(cx.retry.length?'<button class="action" id="cx-retry">Repassa les errades ('+cx.retry.length+')</button>':'')+'<button class="ghost" id="cx-menu">Tria una altra activitat</button></div></section>';
+ if(cx.retry.length)bind('cx-retry',()=>cxStart(cx.n,cx.retry));
+ bind('cx-menu',correctionMenu);focus('#stage');
+}
+
+'use strict';
+const app=document.querySelector('#game');
+const levels=[
+['La roda de la pàgina 39','Quatre pistes inspirades en l’activitat 36. Troba les paraules i separa’n les síl·labes.'],
+['On pose l’accent?','Separa els hiats i comprova quines paraules són esdrúixoles.'],
+['La ruta dels diftongs','Escriu el vocabulari del llibre i distingix els diftongs creixents dels decreixents.'],
+['Les vocals disfressades','Detecta quan la i o la u fan de consonant.']
+];
+const labels={H:'Hiat',C:'Diftong creixent',D:'Diftong decreixent',I:'i consonàntica',U:'u consonàntica'};
+const norm=s=>s.normalize('NFC').trim().toLocaleLowerCase('ca').replace(/[‐‑–]/g,'-');
+const deaccent=s=>s.normalize('NFD').replace(/[\u0300\u0301]/g,'').normalize('NFC');
+const syll=r=>r[1].split(/[-|]/);
+const word=r=>r[1].replace(/-/g,'').replace('|','-');
+const distances=r=>{let i=0,result=[];for(const x of r[1]){if(x==='-')result.push(i);else i++}return result};
+const explanations={H:'Les vocals que t’hem marcat queden en síl·labes diferents.',C:'En este grup, la u (o ü) va després de q o g i es pronuncia dins de la mateixa síl·laba que la vocal següent.',D:'En este grup, la i o la u ve darrere de l’altra vocal i les dos queden en la mateixa síl·laba.',I:'La i fa de consonant i obri la síl·laba; no hi fa de nucli vocàlic.',U:'La u entre vocals fa de consonant i obri una síl·laba, com la w de «web».'};
+let game;
+const $=q=>app.querySelector(q);
+const bind=(id,fn)=>$('#'+id).addEventListener('click',fn);
+const speak=(msg,type='')=>{let el=$('#feedback');el.textContent=msg;el.className='feedback '+type};
+function focus(where){$(where)?.focus({preventScroll:true})}
+function home(){
+game=null;
+app.innerHTML='<section class="home"><p class="eyebrow">Joc individual · UD2 «Com sou!»</p><h1>La roda de síl·labes</h1><p class="lead">Desxifra una pista amb la roda. Després talla la paraula en síl·labes i explica què passa amb les vocals. Tria una missió i juga al teu ritme.</p><div class="levels">'+levels.map((x,i)=>'<button class="level" data-level="'+i+'"><span class="code">'+(i+1)+'</span><span><strong>'+x[0]+'</strong><small>'+x[1]+'</small></span></button>').join('')+'</div><details class="rules"><summary>Què necessite saber abans de jugar?</summary><ul><li><b>Diftong:</b> les dos vocals queden juntes en la mateixa síl·laba. En <i>cou-re</i>, <b>ou</b> és decreixent; en <i>quo-ta</i>, <b>uo</b> és creixent.</li><li><b>Hiat:</b> les vocals es pronuncien en síl·labes diferents, com en <i>po-e-ma</i>.</li><li>La <b>i consonàntica</b> pot obrir una síl·laba al començament de paraula (amb <i>h</i> inicial o sense) o entre vocals. La <b>u consonàntica</b> també pot obrir síl·laba entre vocals.</li><li>Les <b>esdrúixoles</b> sempre porten accent perquè la síl·laba tònica és l’antepenúltima. Tindre un hiat no obliga a accentuar.</li></ul></details></section>';
+mountCorrection();
+app.querySelectorAll('[data-level]').forEach(x=>x.onclick=()=>begin(Number(x.dataset.level)));
+}
+function begin(n,selected){
+game={n,list:selected||rows.filter(r=>r[0]===n),at:0,points:0,retry:new Set(),hints:0,cuts:new Set(),details:0}; puzzle();
+}
+function frame(title,stage,body,right=''){
+const {n,at,list,points}=game;
+app.innerHTML='<div class="hud"><button class="ghost" id="home">Missions</button><span><strong>'+points+'</strong> encerts al primer intent</span><span>Paraula '+(at+1)+' de '+list.length+' <meter min="0" max="'+list.length+'" value="'+at+'" aria-label="Progrés"></meter></span></div><section class="board"><div class="panel"><p class="eyebrow">'+levels[n][0]+'</p><p class="stage">'+stage+'</p><h2 tabindex="-1" id="stage">'+title+'</h2>'+body+'<p id="feedback" class="feedback" role="status"></p></div>'+right+'</section>';
+bind('home',home); focus('#stage');
+}
+const cur=()=>game.list[game.at];
+function miss(msg){game.retry.add(cur());speak(msg,'bad')}
+function point(){game.points++}
+function wheelletters(r){
+let want=r[5]?deaccent(word(r)):word(r);
+let letters=[...new Set([...want.toUpperCase()].filter(c=>c!=='-'))];
+for(const l of 'SOBELMCAIRTXNPFU'){if(letters.length>=9)break;if(!letters.includes(l))letters.push(l)}
+for(let i=letters.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[letters[i],letters[j]]=[letters[j],letters[i]]}
+if(want.includes('-'))letters.push('-');return letters;
+}
+function puzzle(){
+const r=cur(), letters=wheelletters(r);
+const wheel='<div class="wheel" role="group" aria-label="Roda de lletres"><span class="core">Repeteix les lletres que calga</span>'+letters.map((l,i)=>{let a=2*Math.PI*i/letters.length;return '<button class="letter" data-letter="'+l+'" style="left:'+(50+42*Math.sin(a))+'%;top:'+(50-42*Math.cos(a))+'%" aria-label="'+(l==='-'?'Guionet':l)+'">'+l+'</button>'}).join('')+'</div>';
+frame('Quina paraula és?','1 · Resol la pista','<p class="clue">'+r[2]+'</p><p id="spell-help" class="help">'+(r[5]?'En esta ronda, escriu la paraula sense accent. El decidiràs després.':'Fixa’t també en l’accent, la dièresi o el guionet si en porta.')+' Pots tocar lletres o escriure.</p><form id="form"><label class="help" for="answer">La teua paraula</label><input id="answer" class="answer" aria-describedby="spell-help" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="buttons"><button class="action" type="submit">Comprova</button><button type="button" class="ghost" id="undo">Esborra una lletra</button><button type="button" class="ghost" id="hint">Pista</button></div></form>',wheel);
+game.hints=0;game.cuts=new Set();
+app.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{let a=$('#answer');if(a.value.length<24)a.value+=b.dataset.letter});
+bind('undo',()=>{$('#answer').value=$('#answer').value.slice(0,-1)});
+bind('hint',()=>{game.retry.add(r);game.hints++;let w=(r[5]?deaccent(word(r)):word(r));speak(game.hints===1?'Comença per '+w[0].toUpperCase()+'. Té '+w.replace('-','').length+' lletres.':game.hints===2?'Comença per «'+w.slice(0,Math.ceil(w.length/2))+'…».':'La paraula és «'+w+'». Escriu-la per continuar i practica la separació.')});
+$('#form').onsubmit=e=>{e.preventDefault();let a=norm($('#answer').value),w=norm(word(r));if(r[5]){a=deaccent(a);w=deaccent(w)}if(!a){speak('Escriu una paraula per a comprovar-la.');return}if(a!==w){miss('Encara no. Torna a mirar la pista i revisa l’ortografia.');return}if(!game.retry.has(r))point();cut()};
+}
+function cut(){
+const r=cur(),w=[...(r[5]?deaccent(word(r)):word(r))];
+const cuts=w.map((ch,i)=>'<b>'+ch+'</b>'+(i<w.length-1&&ch!=='-'&&w[i+1]!=='-'?'<button class="gap" aria-pressed="false" data-gap="'+(i+1)+'" aria-label="Tall entre '+ch+' i '+w[i+1]+'">·</button>':'')).join('');
+frame('Separa-la en síl·labes','2 · Marca els talls','<p>Toca els espais on canviaria la síl·laba. Si només en té una, deixa’ls sense marcar.</p><div class="cuts wordform">'+cuts+'</div><div class="buttons"><button class="action" id="check">Comprova els talls</button><button class="ghost" id="hint">Pista</button></div>');let mistake=false;
+app.querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.gap),yes=!game.cuts.has(i);yes?game.cuts.add(i):game.cuts.delete(i);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'|':'·'});
+bind('hint',()=>{game.retry.add(r);mistake=true;speak('La paraula té '+syll(r).length+' síl·labes. Fixa’t en «'+r[3]+'».')});
+bind('check',()=>{let ok=distances(r).length===game.cuts.size&&distances(r).every(i=>game.cuts.has(i));if(!ok){mistake=true;miss('Revisa els talls. Llig la paraula a poc a poc i torna a provar.');return}if(!mistake)point();classify()});
+}
+function options(items,callback){
+app.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>callback(items[Number(b.dataset.opt)]));
+}
+const buttons=items=>'<div class="buttons">'+items.map((it,i)=>'<button class="choice" data-opt="'+i+'">'+it+'</button>').join('')+'</div>';
+function classify(){
+const r=cur(), items=Object.values(labels);
+frame('Què passa amb «'+r[3]+'»?','3 · Classifica','<p class="accented">'+(r[5]?deaccent(r[1]):r[1]).replace('|','-')+'</p>'+buttons(items));
+let wrong=false;
+options(items,a=>{if(a!==labels[r[4]]){wrong=true;miss(r[4]==='H'?'Fixa’t si les vocals han quedat en una sola síl·laba o en dos.':'Fixa’t en quin lloc ocupa la i o la u dins de la síl·laba.');return}if(!wrong)point();r[5]?stress():reveal()});
+}
+function stress(){
+const r=cur(), items=syll(r).map(deaccent);let wrong=false;
+frame('Quina síl·laba sona més fort?','4 · Troba la tònica','<p>Digues «'+deaccent(word(r))+'» en veu baixa i toca la síl·laba que sona amb més força.</p>'+buttons(items));
+options(items,x=>{if(x!==items.at(-3)){wrong=true;miss('Pronuncia la paraula sencera, sense unir les dos últimes síl·labes.');return}if(!wrong)point();accent()});
+}
+function accent(){
+const r=cur(), w=word(r), b=deaccent(w), accentChar=[...w].find(x=>deaccent(x)!==x), other={'à':'á','è':'é','ò':'ó','í':'ì','ú':'ù'}[accentChar], items=[b,w,w.replace(accentChar,other)];
+const rotate=(game.at+game.n)%items.length;items.push(...items.splice(0,rotate));
+frame('Com l’escriuries?','5 · Aplica la regla','<p>La tònica és <strong>'+deaccent(syll(r).at(-3))+'</strong>, l’antepenúltima. Tria la forma ben escrita: totes les esdrúixoles s’accentuen.</p>'+buttons(items));let wrong=false;
+options(items,x=>{if(x!==w){wrong=true;miss(x===b?'Li falta l’accent de l’esdrúixola.':'La síl·laba és la correcta, però l’accent està girat. Revisa’l.');return}if(!wrong)point();reveal()});
+}
+function reveal(){
+const r=cur();let extra=r[5]?' La tònica és <b>'+syll(r).at(-3)+'</b>, l’antepenúltima: és esdrúixola i porta accent.':r[4]==='H'?' Tindre hiat no determina l’accent: cal mirar la posició de la tònica i la regla que toca.':'';
+frame(word(r),'Paraula resolta','<p class="accented">'+r[1].replace('|','-')+'</p><p><strong class="tag">'+labels[r[4]]+'</strong>. '+explanations[r[4]]+extra+'</p><div class="buttons"><button class="action" id="next">'+(game.at+1===game.list.length?'Veure el resultat':'Paraula següent')+'</button></div>');
+bind('next',()=>{game.at++;if(game.at===game.list.length)finish();else puzzle()});
+}
+function finish(){
+const pending=[...game.retry], total=game.list.reduce((a,r)=>a+3+(r[5]?2:0),0);
+app.innerHTML='<section class="home summary"><p class="eyebrow">'+levels[game.n][0]+'</p><h1 tabindex="-1" id="stage">Missió completa!</h1><p class="lead"><strong class="tag">'+game.points+' de '+total+'</strong> passos al primer intent. Has resolt '+game.list.length+' reptes.</p>'+(pending.length?'<p>Torna a practicar els reptes que has fallat o en què has demanat pistes.</p><ul class="errors">'+pending.map(r=>'<li>'+word(r)+' · '+labels[r[4]]+'</li>').join('')+'</ul><button class="action" id="retry">Repassa estos reptes</button>':'<p>Has resolt tots els reptes sense pistes.</p>')+'<div class="buttons"><button class="ghost" id="home">Torna a les missions</button></div></section>';
+if(pending.length)bind('retry',()=>begin(game.n,pending));
+bind('home',home);focus('#stage');
+}
+home();
+</script></body></html>
