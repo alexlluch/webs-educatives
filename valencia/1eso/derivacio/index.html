@@ -13,7 +13,7 @@ ask('tocar → toquejar','El llibre ho posa com a exemple de prefix, de sufix o 
 ask('mirallet','Ara aïlla el lexema: quina part manté el significat de mirall?', 'mirall-', '-et és el sufix que indica que és menut.',['mirall']),
 ask('invisible','Treu el prefix in-. Quina és la paraula base?', 'visible', 'El prefix canvia el significat, però conserva la base visible.',['visible']),
 ask('taronja → taronger','Quin sufix s’ha afegit a la base taronj-?', '-er', 'Taronj- remet a la fruita; -er forma el nom de l’arbre.',['er']),
-af('ballarins','-í','ball-','El solucionari destaca el sufix derivatiu -í. La -s marca plural; la n apareix en la forma plural.'),
+af('ballarins','-arins','ball-','En esta activitat, marquem tot el bloc final junt.'),
 af('desaparegut','des-','aparegut (base verbal: aparéixer)','És al principi. La terminació del participi no és el prefix.'),
 af('impossible','im-','possible','És una forma del prefix de negació davant de p.'),
 af('invisible','in-','visible','El prefix nega que es puga vore.'),
@@ -127,7 +127,7 @@ app.innerHTML='<section class="summary"><p class="eyebrow">ACTIVITAT '+s.n+'</p>
 app.querySelector('#home').onclick=()=>home(s.m);app.querySelector('#retry')?.addEventListener('click',()=>start(s.n,s.m,s.retry));
 }
 const words42=[
- {parts:['ball','ar','i','ns'],a:2,kind:'Sufix',solution:'-í',base:'ball-',note:'Davant de la terminació plural -ns, la i ja no porta accent: ballarí → ballarins. No marques el plural com a sufix derivatiu.'},
+ {parts:['ball','arins'],a:1,kind:'Bloc del sufix',solution:'-arins',base:'ball-'},
  {parts:['des','aparegu','t'],a:0,kind:'Prefix',solution:'des-',base:'aparegu- (d’aparéixer)',note:'Des- va davant i canvia el significat. La -t pertany a la terminació del participi.'},
  {parts:['im','possible'],a:0,kind:'Prefix',solution:'im-',base:'possible',note:'Im- indica negació. Ací s’escriu im- perquè possible comença per p.'},
  {parts:['in','visible'],a:0,kind:'Prefix',solution:'in-',base:'visible',note:'In- indica negació: invisible vol dir que no es pot vore.'},
@@ -136,7 +136,7 @@ const words42=[
  {parts:['calm','ar'],a:1,kind:'Sufix',solution:'-ar',base:'calm- (de calma)',note:'En esta activitat, el llibre marca -ar perquè de calma es forma el verb calmar.'},
  {parts:['re','carreg','ats'],a:0,kind:'Prefix',solution:'re-',base:'carreg- (de carregar)',note:'Re- va al davant. -ats és la terminació del participi en masculí plural.'},
  {parts:['re','accionar'],a:0,kind:'Prefix',solution:'re-',base:'accionar',note:'En este exercici, el llibre ens demana marcar re- al davant de la base accionar.'},
- {parts:['toqu','ejar'],a:1,kind:'Bloc del sufix',solution:'-ejar (l’infix -ej- i la terminació -ar)',base:'toqu- (de tocar)',intro:'Quan hi ha un infix, marca’l junt amb el bloc final.'},
+ {parts:['toqu','ejar'],a:1,kind:'Bloc del sufix',solution:'-ejar',base:'toqu- (de tocar)',intro:'Quan hi ha un infix, marca’l junt amb el bloc final.'},
  {parts:['des','lleial','tat'],lex:1,affixes:[0,2],kind:'Prefix i sufix',solution:'des- i -tat',base:'lleial',intro:'Paraula d’exemple per a practicar la selecció múltiple.'}
 ];
 function activity42(m,subset){
