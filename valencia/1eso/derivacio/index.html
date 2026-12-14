@@ -31,7 +31,7 @@ af('reaccionar','re-','accionar','El solucionari del llibre marca re- al davant.
 ['autoretrat','Un retrat que una persona fa d’ella mateixa.'],
 ['autoconsum','Consum de recursos propis, com l’energia que u mateix produïx.'],
 ['autoconfiança','Confiança en les capacitats pròpies.']
-].map(([w,a])=>ask(w,'Definix el mot fent visible el significat del prefix.',a,'Auto- vol dir «propi» o «per un mateix». No cal que la teua definició repetisca exactament el model.')).concat({...ask('Avaluar-te a tu mateix: auto- + avaluació','Escriu la paraula nova.','autoavaluació','Es conserven les dues a: auto- + avaluació.',['autoavaluació']),transfer:true})},
+].map(([w,a])=>ask(w,'Definix el mot fent visible el significat del prefix.',a,'Auto- vol dir «propi» o «per un mateix». No cal que la teua definició repetisca exactament el model.'))},
 46:{title:'Tan o tant?',page:41,info:'Bloc independent. Primer mira el buit corresponent del llibre; després practica la mateixa tria amb una frase nova.',rounds:[
 ['Hem vist ___ coses noves.', 'tantes','Acompanya el nom coses: femení plural.'],
 ['Hi he anat ___ vegades que ja conec el camí.', 'tantes','Acompanya el nom vegades: femení plural.'],
@@ -57,13 +57,8 @@ const prefixes=[
 ['sub-','per davall, en posició o valor',['subsol:sol','subestimar:estimar'],'submarí, subratllar'],
 ['super-','per damunt o en excés',['superposició:posició','supermercat:mercat'],'superpoblació, superproducció']
 ];
-const transfers=[
- ['Contra la boira: ___ + boira','antiboira'],['Fer el contrari d’ordenar: ___ + ordenar','desordenar'],['Que no té paciència: ___ + pacient','impacient'],['Temps de després de la guerra: ___ + guerra','postguerra'],['Inscripció prèvia: ___ + inscripció','preinscripció'],['Tornar a utilitzar: ___ + utilitzar','reutilitzar'],['Només parcialment transparent: ___ + transparent','semitransparent'],['Marcar amb una ratlla per davall: ___ + ratllar','subratllar'],['Producció per damunt del que cal: ___ + producció','superproducció']
-];
 for(const [p,s,examples,models] of prefixes){
  for(const x of examples){const [w,b]=x.split(':');groups[44].rounds.push(ask(w,'Escriu la paraula primitiva. Abans de comprovar-la, identifica el prefix i digues què aporta.',b,'Prefix: '+(/[,]/.test(p)?w.slice(0,2)+'-':p)+' · '+s+'.',[b]));}
- const [clue,answer]=transfers[prefixes.findIndex(x=>x[0]===p)];
- groups[44].rounds.push({...ask(clue,'Tria el prefix pel significat i escriu la paraula nova.',answer,'Prefix de la família '+p+' · '+s+'.',[answer]),transfer:true});
  groups[44].rounds.push(ask(p,'Escriu dos derivats diferents dels del llibre. Què significa el prefix en cadascun?',models,'Models possibles. Busca la paraula de base de cada exemple i comprova si el significat encaixa: '+s+'.'));
 }
 const app=document.querySelector('#app');
@@ -131,7 +126,7 @@ app.innerHTML='<section class="summary"><p class="eyebrow">ACTIVITAT '+s.n+'</p>
 app.querySelector('#home').onclick=()=>home(s.m);app.querySelector('#retry')?.addEventListener('click',()=>start(s.n,s.m,s.retry));
 }
 const words42=[
- {parts:['ballar','i','ns'],a:1,kind:'Sufix',solution:'-í',base:'ball-',note:'Davant de la terminació plural -ns, la i ja no porta accent: ballarí → ballarins. No marques el plural com a sufix derivatiu.'},
+ {parts:['ball','ar','i','ns'],a:2,kind:'Sufix',solution:'-í',base:'ball-',note:'Davant de la terminació plural -ns, la i ja no porta accent: ballarí → ballarins. No marques el plural com a sufix derivatiu.'},
  {parts:['des','aparegu','t'],a:0,kind:'Prefix',solution:'des-',base:'aparegu- (d’aparéixer)',note:'Des- va davant i canvia el significat. La -t pertany a la terminació del participi.'},
  {parts:['im','possible'],a:0,kind:'Prefix',solution:'im-',base:'possible',note:'Im- indica negació. Ací s’escriu im- perquè possible comença per p.'},
  {parts:['in','visible'],a:0,kind:'Prefix',solution:'in-',base:'visible',note:'In- indica negació: invisible vol dir que no es pot vore.'},
@@ -141,42 +136,29 @@ const words42=[
  {parts:['re','carreg','ats'],a:0,kind:'Prefix',solution:'re-',base:'carreg- (de carregar)',note:'Re- va al davant. -ats és la terminació del participi en masculí plural.'},
  {parts:['re','accionar'],a:0,kind:'Prefix',solution:'re-',base:'accionar',note:'En este exercici, el llibre ens demana marcar re- al davant de la base accionar.'}
 ];
-function activity42(m, subset){
- const list=subset||words42,missed=[];
- let index=0,kind=null,phase=1,hits=0,tried=0,affixPick=null;
- const find=id=>app.querySelector('#'+id);
- const set=(id,fn)=>{const a=find(id);if(a)a.onclick=fn;};
- const caps=['És un prefix o un sufix?','Quin tros de la paraula és l’afix?','Quin tros conserva el significat de la paraula de base?','Com queda la paraula?'];
- const steps=()=>'<ol class="a42-steps">'+['Tria el tipus','Marca l’afix','Marca la base o el lexema','Comprova'].map((x,i)=>'<li'+(phase===i+1?' aria-current="step"':'')+'>'+(i+1)+'. '+x+'</li>').join('')+'</ol>';
- const go=()=>{index++;phase=1;kind=null;index===list.length?done():render(true);};
- function render(focus=false){
-  const r=list[index], word=r.parts.join('');
-  app.innerHTML='<button id="back42">← Activitats</button><section aria-labelledby="heading42"><p class="eyebrow">PÀGINA 40 · ACTIVITAT 42 · PARAULA '+(index+1)+' DE '+list.length+'</p><progress value="'+index+'" max="'+list.length+'" aria-label="Progrés"></progress><h2 id="heading42">Detecta l’afix</h2><details class="a42-example"><summary>Com es juga? Exemple resolt</summary><p><b>Derivar</b> és formar una paraula nova afegint un afix. En <b>antiadherent</b>, el prefix <b>anti-</b> va davant d’<b>adherent</b>. En <b>mirallet</b>, el sufix <b>-et</b> va darrere del lexema <b>mirall-</b>. El lexema conserva el significat bàsic. Una paraula també pot tindre els dos afixos: <b>des-</b> (prefix) + <b>lleial</b> (lexema) + <b>-tat</b> (sufix) → <b>deslleialtat</b>.</p></details>'+jumpMenu('jump42',list,index,x=>x.parts.join(''))+steps()+'<p class="word a42-word">'+esc(word)+'</p><h3 id="prompt42" class="a42-instruction" tabindex="-1">'+caps[phase-1]+'</h3><div id="play42">'+(phase===1?'<p class="hint">Mira la paraula destacada al llibre i posa-li nom al tros afegit.</p><div class="buttons"><button id="prefix42">Prefix · al davant</button><button id="sufix42">Sufix · al darrere</button></div>':(phase===2?'<p class="hint">Toca l’afix que marcaries al llibre.</p>':'<p class="hint">Toca el tros que manté el significat, no una terminació de plural o de participi.</p>')+'<div class="a42-parts" role="group" aria-label="Trossos de '+esc(word)+'">'+r.parts.map((x,i)=>'<button data-part42="'+i+'">'+esc(x)+'</button>').join('')+'</div><button id="again42">← Canvia la tria</button>')+(m==='classe'?'<div class="a42-nav"><button id="show42">Mostra la solució</button></div>':'')+'</div><div id="answer42" aria-live="polite"></div></section>';
-  set('back42',()=>home(m));set('show42',()=>reveal(null));find('jump42').onchange=e=>{index=Number(e.target.value);kind=null;phase=1;render(true);};
-  const select=value=>{kind=value;phase=2;render(true);};
-  set('prefix42',()=>select('Prefix'));set('sufix42',()=>select('Sufix'));set('again42',()=>{kind=null;phase=1;render(true);});
-  app.querySelectorAll('[data-part42]').forEach(b=>b.onclick=()=>{const p=Number(b.dataset.part42);if(phase===2){affixPick=p;phase=3;render(true);}else reveal(affixPick,p);});
-  if(focus)find('prompt42').focus();
- }
- function reveal(part,basePick=null){
-  const r=list[index], baseOk=basePick===(r.a===0?1:0), afixOk=part===r.a&&kind===r.kind, right=part!==null&&afixOk&&baseOk;
-  if(part!==null){tried++;if(right)hits++;else if(!missed.includes(r))missed.push(r);}
-  const feedback=part===null?'Solució':right?'Exacte!':afixOk?'Has encertat l’afix. Revisa el tros que conserva el significat.':baseOk?'Has trobat la base o el lexema. Revisa l’afix.':'Compara la teua tria amb la paraula desmuntada.';
-  phase=4;
-  const old=app.querySelector('.a42-steps');old.outerHTML=steps();
-  find('prompt42').textContent=caps[3];
-  find('play42').hidden=true;
-  const pieces=r.parts.map((part,i)=>{
-   const ending=i===2&&r.a!==2;
-   const label=i===r.a?r.kind:ending?'Terminació':(r.parts.length===2&&i===1&&(part==='possible'||part==='visible'||part==='accionar'))?'Base':'Base o lexema';
-   return '<span class="a42-piece '+(i===r.a?'affix':ending?'ending':'')+'"><b>'+esc(part)+'</b><small>'+label+'</small></span>';
-  }).join('');
-  find('answer42').innerHTML='<div class="solution"><p><strong>'+feedback+'</strong></p><div class="a42-parts">'+pieces+'</div><p><strong>'+r.kind+': '+esc(r.solution)+'</strong> · <strong>Lexema o base:</strong> '+esc(r.base)+'</p><p>'+esc(r.note)+'</p></div><button class="primary" id="next42">'+(index+1===list.length?'Resultat':'Paraula següent →')+'</button>';
-  set('next42',go);find('next42').focus();
- }
- function done(){
-  app.innerHTML='<section><p class="eyebrow">ACTIVITAT 42 · PÀGINA 40</p><h2>Correcció completada</h2><p>Has revisat '+list.length+' paraules.'+(tried?' Has encertat l’afix i la base o el lexema en '+hits+' de '+tried+'.':'')+'</p><p>Abans de passar a l’activitat 43: explica amb un exemple què és derivar i com es nota si l’afix és un prefix o un sufix.</p><div class="buttons"><button id="home42">Torna a les activitats</button><button class="primary" id="next43">Ves a l’activitat 43 →</button>'+(missed.length?'<button id="retry42">Repassa les paraules fallades</button>':'')+'</div></section>';
-  set('home42',()=>home(m));set('next43',()=>start(43,m));set('retry42',()=>activity42(m,missed));find('next43').focus();
+function activity42(m,subset){
+ const list=subset||words42;let index=0,lex=null,aff=null;
+ const q=s=>app.querySelector(s);
+ function render(){
+  const r=list[index], word=r.parts.join(''), li=r.a===0?1:0;
+  const chips=type=>r.parts.map((x,j)=>'<button data-'+type+'="'+j+'" aria-pressed="false">'+esc(x)+'</button>').join('');
+  app.innerHTML='<button id="back42">← Activitats</button><section><p class="eyebrow">PÀGINA 40 · ACTIVITAT 42</p><h2>Lexema, prefix o sufix</h2>'+jumpMenu('jump42',list,index,x=>x.parts.join(''))+'<p class="word">'+esc(word)+'</p><div id="play42"><p><b>1. Marca el lexema o la base:</b></p><div class="a42-parts">'+chips('lex')+'</div><p><b>2. Marca el prefix o el sufix:</b></p><div class="a42-parts">'+chips('aff')+'</div><div class="buttons"><button id="check42" class="primary" disabled>Comprova</button>'+(m==='classe'?'<button id="show42">Mostra la solució</button>':'')+'</div></div><div id="answer42" aria-live="polite"></div></section>';
+  q('#back42').onclick=()=>home(m);
+  q('#jump42').onchange=e=>{index=Number(e.target.value);lex=aff=null;render();};
+  for(const key of ['lex','aff']){
+    const buttons=app.querySelectorAll('[data-'+key+']');
+    buttons.forEach(btn=>btn.onclick=()=>{const j=Number(btn.dataset[key]);if(key==='lex')lex=j;else aff=j;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));q('#check42').disabled=lex===null||aff===null;});
+  }
+  function reveal(check){
+    q('#play42').hidden=true;
+    const label=check?(lex===li&&aff===r.a?'Correcte!':'Revisa els dos trossos.'):'Solució';
+    q('#answer42').innerHTML='<div class="solution"><p><b>'+label+'</b></p><p><b>Lexema o base:</b> '+esc(r.base)+'<br><b>'+r.kind+':</b> '+esc(r.solution)+'</p></div><div class="buttons"><button id="next42" class="primary">'+(index+1===list.length?'Torna a les activitats':'Paraula següent →')+'</button><button id="repeat42">Torna a provar</button></div>';
+    q('#next42').onclick=()=>{lex=aff=null;if(++index<list.length)render();else home(m);};
+    q('#repeat42').onclick=()=>{lex=aff=null;render();};
+    q('#next42').focus();
+  }
+  q('#check42').onclick=()=>reveal(true);
+  if(q('#show42'))q('#show42').onclick=()=>reveal(false);
  }
  render();
 }
