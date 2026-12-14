@@ -134,27 +134,28 @@ const words42=[
  {parts:['bog','eria'],a:1,kind:'Sufix',solution:'-eria',base:'bog- (de boig)',note:'En este mot, -eria forma un nom a partir de l’adjectiu boig.'},
  {parts:['calm','ar'],a:1,kind:'Sufix',solution:'-ar',base:'calm- (de calma)',note:'En esta activitat, el llibre marca -ar perquè de calma es forma el verb calmar.'},
  {parts:['re','carreg','ats'],a:0,kind:'Prefix',solution:'re-',base:'carreg- (de carregar)',note:'Re- va al davant. -ats és la terminació del participi en masculí plural.'},
- {parts:['re','accionar'],a:0,kind:'Prefix',solution:'re-',base:'accionar',note:'En este exercici, el llibre ens demana marcar re- al davant de la base accionar.'}
+ {parts:['re','accionar'],a:0,kind:'Prefix',solution:'re-',base:'accionar',note:'En este exercici, el llibre ens demana marcar re- al davant de la base accionar.'},
+ {parts:['des','lleial','tat'],lex:1,affixes:[0,2],kind:'Prefix i sufix',solution:'des- i -tat',base:'lleial'}
 ];
 function activity42(m,subset){
- const list=subset||words42;let index=0,lex=null,aff=null;
+ const list=subset||words42;let index=0,lex=null;const aff=new Set();
  const q=s=>app.querySelector(s);
  function render(){
-  const r=list[index], word=r.parts.join(''), li=r.a===0?1:0;
+  const r=list[index], word=r.parts.join(''), li=r.lex??(r.a===0?1:0), expected=r.affixes??[r.a];
   const chips=type=>r.parts.map((x,j)=>'<button data-'+type+'="'+j+'" aria-pressed="false">'+esc(x)+'</button>').join('');
-  app.innerHTML='<button id="back42">← Activitats</button><section><p class="eyebrow">PÀGINA 40 · ACTIVITAT 42</p><h2>Lexema, prefix o sufix</h2>'+jumpMenu('jump42',list,index,x=>x.parts.join(''))+'<p class="word">'+esc(word)+'</p><div id="play42"><p><b>1. Marca el lexema o la base:</b></p><div class="a42-parts">'+chips('lex')+'</div><p><b>2. Marca el prefix o el sufix:</b></p><div class="a42-parts">'+chips('aff')+'</div><div class="buttons"><button id="check42" class="primary" disabled>Comprova</button>'+(m==='classe'?'<button id="show42">Mostra la solució</button>':'')+'</div></div><div id="answer42" aria-live="polite"></div></section>';
+  app.innerHTML='<button id="back42">← Activitats</button><section><p class="eyebrow">PÀGINA 40 · ACTIVITAT 42</p><h2>Lexema, prefix o sufix</h2>'+jumpMenu('jump42',list,index,x=>x.parts.join(''))+'<p class="word">'+esc(word)+'</p><div id="play42"><p><b>1. Marca el lexema o la base:</b></p><div class="a42-parts">'+chips('lex')+'</div><p><b>2. Marca el prefix, el sufix o els dos si n’hi ha:</b></p><div class="a42-parts">'+chips('aff')+'</div><div class="buttons"><button id="check42" class="primary" disabled>Comprova</button>'+(m==='classe'?'<button id="show42">Mostra la solució</button>':'')+'</div></div><div id="answer42" aria-live="polite"></div></section>';
   q('#back42').onclick=()=>home(m);
-  q('#jump42').onchange=e=>{index=Number(e.target.value);lex=aff=null;render();};
+  q('#jump42').onchange=e=>{index=Number(e.target.value);lex=null;aff.clear();render();};
   for(const key of ['lex','aff']){
     const buttons=app.querySelectorAll('[data-'+key+']');
-    buttons.forEach(btn=>btn.onclick=()=>{const j=Number(btn.dataset[key]);if(key==='lex')lex=j;else aff=j;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));q('#check42').disabled=lex===null||aff===null;});
+    buttons.forEach(btn=>btn.onclick=()=>{const j=Number(btn.dataset[key]);if(key==='lex'){lex=j;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));}else{if(aff.has(j))aff.delete(j);else aff.add(j);btn.setAttribute('aria-pressed',String(aff.has(j)));}q('#check42').disabled=lex===null||aff.size===0;});
   }
   function reveal(check){
     q('#play42').hidden=true;
-    const label=check?(lex===li&&aff===r.a?'Correcte!':'Revisa els dos trossos.'):'Solució';
+    const label=check?(lex===li&&aff.size===expected.length&&expected.every(j=>aff.has(j))?'Correcte!':'Revisa quins trossos has marcat.'):'Solució';
     q('#answer42').innerHTML='<div class="solution"><p><b>'+label+'</b></p><p><b>Lexema o base:</b> '+esc(r.base)+'<br><b>'+r.kind+':</b> '+esc(r.solution)+'</p></div><div class="buttons"><button id="next42" class="primary">'+(index+1===list.length?'Torna a les activitats':'Paraula següent →')+'</button><button id="repeat42">Torna a provar</button></div>';
-    q('#next42').onclick=()=>{lex=aff=null;if(++index<list.length)render();else home(m);};
-    q('#repeat42').onclick=()=>{lex=aff=null;render();};
+    q('#next42').onclick=()=>{lex=null;aff.clear();if(++index<list.length)render();else home(m);};
+    q('#repeat42').onclick=()=>{lex=null;aff.clear();render();};
     q('#next42').focus();
   }
   q('#check42').onclick=()=>reveal(true);
