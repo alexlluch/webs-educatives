@@ -127,7 +127,6 @@ app.innerHTML='<section class="summary"><p class="eyebrow">ACTIVITAT '+s.n+'</p>
 app.querySelector('#home').onclick=()=>home(s.m);app.querySelector('#retry')?.addEventListener('click',()=>start(s.n,s.m,s.retry));
 }
 const words42=[
- {parts:['des','lleial','tat'],lex:1,affixes:[0,2],kind:'Prefix i sufix',solution:'des- i -tat',base:'lleial',intro:'Paraula d’exemple per a practicar la selecció múltiple.'},
  {parts:['ball','ar','i','ns'],a:2,kind:'Sufix',solution:'-í',base:'ball-',note:'Davant de la terminació plural -ns, la i ja no porta accent: ballarí → ballarins. No marques el plural com a sufix derivatiu.'},
  {parts:['des','aparegu','t'],a:0,kind:'Prefix',solution:'des-',base:'aparegu- (d’aparéixer)',note:'Des- va davant i canvia el significat. La -t pertany a la terminació del participi.'},
  {parts:['im','possible'],a:0,kind:'Prefix',solution:'im-',base:'possible',note:'Im- indica negació. Ací s’escriu im- perquè possible comença per p.'},
@@ -137,7 +136,8 @@ const words42=[
  {parts:['calm','ar'],a:1,kind:'Sufix',solution:'-ar',base:'calm- (de calma)',note:'En esta activitat, el llibre marca -ar perquè de calma es forma el verb calmar.'},
  {parts:['re','carreg','ats'],a:0,kind:'Prefix',solution:'re-',base:'carreg- (de carregar)',note:'Re- va al davant. -ats és la terminació del participi en masculí plural.'},
  {parts:['re','accionar'],a:0,kind:'Prefix',solution:'re-',base:'accionar',note:'En este exercici, el llibre ens demana marcar re- al davant de la base accionar.'},
- {parts:['toqu','ejar'],a:1,kind:'Bloc del sufix',solution:'-ejar (l’infix -ej- i la terminació -ar)',base:'toqu- (de tocar)',intro:'Quan hi ha un infix, marca’l junt amb el bloc final.'}
+ {parts:['toqu','ejar'],a:1,kind:'Bloc del sufix',solution:'-ejar (l’infix -ej- i la terminació -ar)',base:'toqu- (de tocar)',intro:'Quan hi ha un infix, marca’l junt amb el bloc final.'},
+ {parts:['des','lleial','tat'],lex:1,affixes:[0,2],kind:'Prefix i sufix',solution:'des- i -tat',base:'lleial',intro:'Paraula d’exemple per a practicar la selecció múltiple.'}
 ];
 function activity42(m,subset){
  const list=subset||words42;let index=0,lex=null;const aff=new Set();
