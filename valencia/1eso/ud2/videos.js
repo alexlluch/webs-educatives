@@ -57,6 +57,16 @@ window.UD2_VIDEOS = {
     {
       "title": "Actitud i consciència lingüística",
       "id": "6pM-KQGCeuQ"
+    },
+    {
+      "title": "Prejudicis lingüístics",
+      "id": "6gGDslVGzAI"
+    }
+  ],
+  "literatura": [
+    {
+      "title": "Descobrir la narrativa juvenil",
+      "id": "X4lGRuZ5dGs"
     }
   ]
 };
