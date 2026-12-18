@@ -48,15 +48,15 @@ af('reaccionar','re-','accionar','El solucionari del llibre marca re- al davant.
 ].map(([w,a,e],i)=>ask(w,i<8?'Tria la forma. Correspon al buit '+(i+1)+' del llibre.':'Repte extra: tria la forma correcta.',a,e,[a]))}
 };
 const prefixes=[
-['anti-','oposició',['antiaeri:aeri','antinatural:natural'],'antibacterià, antiboira'],
-['des-','contrari o reversió',['desavantatge:avantatge','desencaixar:encaixar'],'desfer, desordenar'],
-['im-, in-, il-','negació',['immòbil:mòbil','inacabat:acabat','il·legible:legible'],'impacient, incòmode'],
-['post-','posterioritat',['postvenda:venda','postgrau:grau'],'postguerra, postoperatori'],
-['pre-','anterioritat',['prehistòria:història'],'preinscripció, precuinat'],
-['re-','repetició o tornar a fer',['recaure:caure','renàixer:nàixer'],'refer, reutilitzar'],
-['semi-','meitat o parcialment',['semicercle:cercle'],'semifinal, semitransparent'],
-['sub-','per davall, en posició o valor',['subsol:sol','subestimar:estimar'],'submarí, subratllar'],
-['super-','per damunt o en excés',['superposició:posició','supermercat:mercat'],'superpoblació, superproducció']
+['anti-','en contra',['antiaeri:aeri','antinatural:natural'],'antibacterià, antiboira'],
+['des-','acció inversa',['desavantatge:avantatge','desencaixar:encaixar'],'desfer, desordenar'],
+['im-, in-, il-','absència o negació',['immòbil:mòbil','inacabat:acabat','il·legible:legible'],'impacient, incòmode'],
+['post-','després de',['postvenda:venda','postgrau:grau'],'postguerra, postoperatori'],
+['pre-','abans de',['prehistòria:història'],'preinscripció, precuinat'],
+['re-','fer de nou',['recaure:caure','renàixer:nàixer'],'refer, reutilitzar'],
+['semi-','només en part',['semicercle:cercle'],'semifinal, semitransparent'],
+['sub-','per davall',['subsol:sòl','subestimar:estimar'],'submarí, subratllar'],
+['super-','per damunt',['superposició:posició','supermercat:mercat'],'superpoblació, superproducció']
 ];
 for(const [p,s,examples,models] of prefixes){
  for(const x of examples){const [w,b]=x.split(':');groups[44].rounds.push(ask(w,'Escriu la paraula primitiva. Abans de comprovar-la, identifica el prefix i digues què aporta.',b,'Prefix: '+(/[,]/.test(p)?w.slice(0,2)+'-':p)+' · '+s+'.',[b]));}
