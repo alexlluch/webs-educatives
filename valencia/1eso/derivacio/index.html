@@ -77,6 +77,7 @@ function jumpMenu(id,list,i,label){
  return '<label class="jump" for="'+id+'">Ves a '+(list.length===1?'la targeta':'una targeta')+' <select id="'+id+'">'+list.map((r,j)=>'<option value="'+j+'"'+(j===i?' selected':'')+'>'+(j+1)+' · '+esc(label(r,j))+'</option>').join('')+'</select></label>';
 }
 const stableChoices=(values,answer,i)=>{const a=[...new Set(values)].filter(x=>x!==answer).slice(0,3).sort((a,b)=>a.localeCompare(b,'ca'));a.splice(i%4,0,answer);return a;};
+const meaningChoiceLabel={"absència o negació":"Sense o no","només en part":"En part","Locució adverbial":"Locució"};
 const purpose46=['Nom','Nom','Verb','Nom','Adjectiu','Nom','Adjectiu','Adjectiu','Locució adverbial','Nom','Nom'];
 const meaning44=new Map(prefixes.flatMap(([p,m,examples])=>examples.map(x=>[x.split(':')[0],m])));
 
@@ -108,8 +109,8 @@ function reveal(val,reason=null){
 }
 function second(val){
  if(n!==46&&!(n===44&&r.accepted&&!r.transfer)){reveal(val);return;}
- const options=n===46?['Nom','Verb','Adjectiu','Locució adverbial']:stableChoices(prefixes.map(x=>x[1]).filter(x=>x!==meaning44.get(r.word)).slice(index%5),meaning44.get(r.word),index);
- play.innerHTML='<p><b>La teua tria:</b> '+esc(val)+'</p><h3 id="why-task" class="pick-title" tabindex="-1">'+(n===46?'Què modifica la forma que has triat?':'Què aporta el prefix al significat?')+'</h3><div class="buttons" role="group" aria-labelledby="why-task">'+options.map((x,j)=>'<button data-why="'+j+'">'+esc(x)+'</button>').join('')+'</div><div class="a42-nav"><button id="change">← Canvia la resposta</button>'+(m==='classe'?' <button id="show">Mostra la solució</button>':'')+'</div>';
+ const options=n===46?stableChoices(["Nom","Verb","Adjectiu","Locució adverbial"],expected,index):stableChoices(prefixes.map(x=>x[1]).filter(x=>x!==expected).slice(index%5),expected,index);
+ play.innerHTML='<p><b>La teua tria:</b> '+esc(val)+'</p><h3 id="why-task" class="pick-title" tabindex="-1">'+(n===46?'Què modifica la forma que has triat?':'Què aporta el prefix al significat?')+'</h3><div class="buttons" role="group" aria-labelledby="why-task">'+options.map((x,j)=>'<button data-why="'+j+'">'+esc(meaningChoiceLabel[x]??x)+'</button>').join('')+'</div><div class="a42-nav"><button id="change">← Canvia la resposta</button>'+(m==='classe'?' <button id="show">Mostra la solució</button>':'')+'</div>';
  app.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>reveal(val,options[Number(b.dataset.why)]));
  q('#change').onclick=()=>round(true);
  if(q('#show'))q('#show').onclick=()=>reveal(null);
