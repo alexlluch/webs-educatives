@@ -28,11 +28,11 @@ af('reaccionar','re-','accionar','El solucionari del llibre marca re- al davant.
 ].map(([w,b,l])=>ask(w,'Quina és la paraula primitiva?',b,'Pista de la família: '+l+'. El lexema es reconeix pel significat compartit, encara que la forma puga variar.',[b]))},
 44:{title:'El laboratori dels prefixos',page:41,info:'Classifica el mot, separa el prefix de la base i crea derivats nous. La resposta escrita comprova la base; el significat i els exemples es comenten amb la solució.',rounds:[]},
 45:{title:'Què vol dir auto-?',page:41,info:'Explica el significat amb paraules teues abans de mostrar el model.',rounds:[
-['automòbil','Un vehicle que es mou per si mateix gràcies a un motor.'],
-['autoretrat','Un retrat que una persona fa d’ella mateixa.'],
-['autoconsum','Consum de recursos propis, com l’energia que u mateix produïx.'],
-['autoconfiança','Confiança en les capacitats pròpies.']
-].map(([w,a])=>ask(w,'Definix el mot fent visible el significat del prefix.',a,'Auto- vol dir «propi» o «per un mateix». No cal que la teua definició repetisca exactament el model.'))},
+['automòbil','Vehicle amb motor que circula per carretera i pot portar persones o càrrega.','El motor del vehicle li permet moure’s sense que res l’arrossegue.'],
+['autoretrat','Imatge que una persona crea per representar-se a si mateixa, per exemple, amb un dibuix.','Qui fa la imatge i qui hi apareix són la mateixa persona.'],
+['autoconsum','Fer servir allò que tu mateix produïxes, com l’electricitat de les teues plaques solars.','Qui produïx l’electricitat i qui la fa servir és la mateixa persona o llar.'],
+['autoconfiança','Creure que eres capaç de fer una cosa, encara que et coste.','La persona que creu en la teua capacitat eres tu mateix.']
+].map(([w,a,e])=>ask(w,'Definix el mot amb paraules teues, sense repetir-lo.',a,e+' No cal copiar el model.'))},
 46:{title:'Tan o tant?',page:41,info:'Bloc independent. Primer mira el buit corresponent del llibre; després practica la mateixa tria amb una frase nova.',rounds:[
 ['Hem vist ___ coses noves.', 'tantes','Acompanya el nom coses: femení plural.'],
 ['Hi he anat ___ vegades que ja conec el camí.', 'tantes','Acompanya el nom vegades: femení plural.'],
