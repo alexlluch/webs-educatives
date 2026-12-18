@@ -51,7 +51,8 @@ app.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>cxStart(Number(b.data
 function cxStart(n,list){
 cx={n,rows:list||cxMenu.find(x=>x[0]===n)[3],index:0,correct:0,retry:[]};cxRound();
 }
-const cxMulti=(items)=>'<div class="buttons" role="group" aria-label="Marca totes les opcions correctes">'+items.map(x=>'<button type="button" class="choice cx-pick" data-pick="'+x+'" aria-pressed="false">'+x+'</button>').join('')+'</div>';
+const cxShort={'Diftong creixent':'Creixent','Diftong decreixent':'Decreixent','Ni diftong ni hiat':'Cap dels dos','i o u consonàntica':'Consonant'};
+const cxMulti=(items)=>'<div class="buttons" role="group" aria-label="Marca totes les opcions correctes">'+items.map(x=>'<button type="button" class="choice cx-pick" data-pick="'+x+'" aria-pressed="false">'+(cxShort[x]??x)+'</button>').join('')+'</div>';
 const cxField=(label,hint,extra='')=>'<label class="help" for="cx-answer">'+label+'</label><input id="cx-answer" class="answer" '+extra+' placeholder="'+hint+'" autocapitalize="off" autocomplete="off" spellcheck="false">';
 function cxExplain(code){
 if(code==='C')return 'La u o la ü va després de q o g i es manté amb la vocal següent en la mateixa síl·laba.';
@@ -85,7 +86,7 @@ if(n===34){
  question=is37?'Com classificaries esta paraula?':'Què trobes dins d’esta paraula?';
  const choices=is37?['Diftong','Hiat','i o u consonàntica']:['Diftong creixent','Diftong decreixent','Hiat','Ni diftong ni hiat'];
  const expected=is37?[r[1]==='I'?choices[2]:r[1]==='H'?choices[1]:choices[0]]:[...r[1]].map(l=>cxNames[l]);
- body='<p class="accented">'+wordShown+'</p><p>'+(is37?'Marca una sola resposta.':'Marca tots els grups que hi trobes. En pot haver més d’un.')+'</p>'+cxMulti(choices);
+ body='<p class="accented">'+wordShown+'</p><p>'+(is37?'Marca una sola resposta.':'Marca els grups que hi trobes. Si hi ha un diftong, indica si és creixent o decreixent.')+'</p>'+cxMulti(choices);
  solution='<strong class="accented">'+r[0]+'</strong><p><b>'+expected.join(' + ')+'</b>. '+r[2]+'. '+cxExplain(r[1])+'</p>';
  check=checkSet(expected);
 }
@@ -175,15 +176,18 @@ app.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>callback(items[Numbe
 }
 const buttons=items=>'<div class="buttons">'+items.map((it,i)=>'<button class="choice" data-opt="'+i+'">'+it+'</button>').join('')+'</div>';
 function classify(){
-const r=cur(), items=Object.values(labels);
-frame('Què passa amb «'+r[3]+'»?','3 · Classifica','<p class="accented">'+(r[5]?deaccent(r[1]):r[1]).replace('|','-')+'</p>'+buttons(items));
+const r=cur(), items=['Hiat','Creixent','Decreixent','I consonant','U consonant'];
+const expected={H:'Hiat',C:'Creixent',D:'Decreixent',I:'I consonant',U:'U consonant'}[r[4]];
+const pick=(game.at+game.n)%items.length;items.push(...items.splice(0,pick));
+frame('Què passa amb «'+r[3]+'»?','3 · Classifica','<p class="accented">'+(r[5]?deaccent(r[1]):r[1]).replace('|','-')+'</p><p>Si hi ha un diftong, indica si és creixent o decreixent.</p>'+buttons(items));
 let wrong=false;
-options(items,a=>{if(a!==labels[r[4]]){wrong=true;miss(r[4]==='H'?'Fixa’t si les vocals han quedat en una sola síl·laba o en dos.':'Fixa’t en quin lloc ocupa la i o la u dins de la síl·laba.');return}if(!wrong)point();r[5]?stress():reveal()});
+options(items,a=>{if(a!==expected){wrong=true;miss(r[4]==='H'?'Fixa’t si les vocals han quedat en una sola síl·laba o en dos.':'Fixa’t en quin lloc ocupa la i o la u dins de la síl·laba.');return}if(!wrong)point();r[5]?stress():reveal()});
 }
 function stress(){
-const r=cur(), items=syll(r).map(deaccent);let wrong=false;
+const r=cur(), original=syll(r).map(deaccent), expected=original.at(-3), items=[...new Set(original)];let wrong=false;
+const rotation=(game.at+game.n)%items.length;items.push(...items.splice(0,rotation));
 frame('Quina síl·laba sona més fort?','4 · Troba la tònica','<p>Digues «'+deaccent(word(r))+'» en veu baixa i toca la síl·laba que sona amb més força.</p>'+buttons(items));
-options(items,x=>{if(x!==items.at(-3)){wrong=true;miss('Pronuncia la paraula sencera, sense unir les dos últimes síl·labes.');return}if(!wrong)point();accent()});
+options(items,x=>{if(x!==expected){wrong=true;miss('Pronuncia la paraula sencera, sense unir les dos últimes síl·labes.');return}if(!wrong)point();accent()});
 }
 function accent(){
 const r=cur(), w=word(r), b=deaccent(w), accentChar=[...w].find(x=>deaccent(x)!==x), other={'à':'á','è':'é','ò':'ó','í':'ì','ú':'ù'}[accentChar], items=[b,w,w.replace(accentChar,other)];
