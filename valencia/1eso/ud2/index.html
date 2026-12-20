@@ -289,7 +289,7 @@ document.addEventListener("click",ev=>{
  if(b.id==="again"){const i=current;current=-1;openExam(i);}
  if(b.hasAttribute("data-print"))window.print();
  if(b.id==="project"){const x=document.body.classList.toggle("project");b.setAttribute("aria-pressed",String(x));b.textContent=x?"Ix de projector":"Projector";}
- if(b.id==="reset-progress"&&confirm("Vols esborrar els reptes resolts en este navegador?")){solved.clear();try{localStorage.removeItem(resumeKey)}catch{}$("#resume").hidden=true;$("#modules input").forEach(n=>{if(n.type==="text")n.value="";else n.checked=false;});$$("#modules .feedback").forEach(x=>{x.textContent="";x.removeAttribute("data-state")});refresh();}
+ if(b.id==="reset-progress"&&confirm("Vols esborrar els reptes resolts en este navegador?")){solved.clear();try{localStorage.removeItem(resumeKey)}catch{}$("#resume").hidden=true;$$("#modules input").forEach(n=>{if(n.type==="text")n.value="";else n.checked=false;});$$("#modules .feedback").forEach(x=>{x.textContent="";x.removeAttribute("data-state")});refresh();}
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.matches("#modules .answer")){ev.preventDefault();checkPractice(ev.target.closest("fieldset").id)}});
 const accents={
