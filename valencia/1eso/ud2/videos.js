@@ -31,6 +31,10 @@ window.UD2_VIDEOS = {
   ],
   "hiats": [
     {
+      "title": "Amb la veu d’Àlex Lluch · Diftongs i hiats: història o poesia? (1:11)",
+      "id": "lB8EMZwmiO0"
+    },
+    {
       "title": "Diftong o hiat?",
       "id": "r-OlGDEzMp0"
     }
